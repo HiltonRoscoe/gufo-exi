@@ -8,7 +8,7 @@
 # A negative entailment, including an expected count of 0, fails the gate.
 <https://hiltonroscoe.com/ns/gufo/exi#foundational-cq> a owl:Ontology ;
     dc:title "gUFO-EXI spine competency questions"@en ;
-    rdfs:comment "The spine imports gUFO, markup, the infoset, XSD structures, and the datatype value classes. XML, Namespaces, and XQuery are not imports. No domain class is declared in the spine."@en .
+    rdfs:comment "The spine imports gUFO, markup, the infoset, XSD structures, the components document, and the datatype value classes. XML, Namespaces, and XQuery are not imports. No domain class is declared in the spine."@en .
 
 <https://hiltonroscoe.com/ns/gufo/exi#cq-imports-gufo> a cq:Question ;
     cq:id "imports-gufo" ;
@@ -58,6 +58,16 @@
     cq:sparql """
         PREFIX owl: <http://www.w3.org/2002/07/owl#>
         ASK { <https://hiltonroscoe.com/ns/gufo/exi#> owl:imports <https://hiltonroscoe.com/ns/gufo/xsdstr#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-imports-structures-components> a cq:Question ;
+    cq:id "imports-structures-components" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/exi#> owl:imports <https://hiltonroscoe.com/ns/gufo/xsdstr#components> }
         """ .
 
 <https://hiltonroscoe.com/ns/gufo/exi#cq-imports-datatypes> a cq:Question ;

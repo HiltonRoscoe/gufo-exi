@@ -29,15 +29,13 @@
 #
 # Schema-informed grammars use the XSD structures ontology. This spine imports
 #   https://hiltonroscoe.com/ns/gufo/xsdstr#
-# at 77beeda9d0cd3df1c685ccb9f5488ac4672c5889.
-# The element declaration is declared in xsdstr#components. That module disjoints
-# xsdstr:Assertion with xsdstr:ValidationRun and does not declare ValidationRun.
-# The validation module declares it. Importing the components document
-# therefore fails the OWL 2 DL profile on that undeclared class. The gate unions
-# ontology/components.ttl and ontology/validation.ttl from that checkout into the
-# reasoned ontology, which is how that repository reads them. This spine does
-# not redeclare the declaration. An element declaration there is a powertype
-# over element information items. It is not an element.
+#   https://hiltonroscoe.com/ns/gufo/xsdstr#components
+# at 8382c64c0db3ab3e34429a59ae107d6497d73014.
+# The element declaration is declared in the components document. That document
+# imports https://hiltonroscoe.com/ns/gufo/xsdstr#validation, which declares
+# ValidationRun once. This spine does not declare ValidationRun and does not
+# redeclare the element declaration. An element declaration there is a
+# powertype over element information items. It is not an element.
 # The bibliographic entry names XML Schema Part 1: Structures Second Edition,
 # 28 October 2004. The structures ontology models XSD 1.1 Part 1, 5 April 2012.
 # Those strings differ. The citation record does not use cit:modeledBy for that
@@ -69,17 +67,18 @@
             <https://hiltonroscoe.com/ns/gufo/infoset#> ,
             <https://hiltonroscoe.com/ns/gufo/infoset#information-items> ,
             <https://hiltonroscoe.com/ns/gufo/xsdstr#> ,
+            <https://hiltonroscoe.com/ns/gufo/xsdstr#components> ,
             <https://hiltonroscoe.com/ns/gufo/xsddt#> ,
             <https://hiltonroscoe.com/ns/gufo/xsddt#values> ;
     dc:title "gUFO-EXI spine"@en ;
     rdfs:comment """
         Spine of EXI 1.0 (Second Edition), 11 February 2014, the EXI Profile
         of 9 September 2014, and Canonical EXI of 7 June 2018.
-        Imports gUFO, markup, the infoset, the XSD 1.1 structures ontology, and
-        the datatype value classes those structures import.
-        The components module is unioned by the gate with the validation module.
-        It is not imported, because that module names ValidationRun without
-        declaring it.
+        Imports gUFO, markup, the infoset, the XSD 1.1 structures ontology,
+        the components document, and the datatype value classes those
+        structures import. ValidationRun stays declared in the validation
+        module that the components document imports. This spine does not
+        declare that class.
         No domain class is declared in this file.
         An EXI stream aligns with the information set and is not a subclass of
         an XML document. Information items are not redeclared.

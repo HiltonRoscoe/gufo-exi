@@ -77,7 +77,7 @@ exi:xmlns11Citation a markup:Recommendation , markup:ReferencedPublication ;
 exi:xsd10StructuresCitation a markup:Recommendation , markup:ReferencedPublication ;
     rdfs:label "XML Schema Part 1: Structures Second Edition"@en ;
     cit:citedEdition "XML Schema Part 1: Structures Second Edition, 28 October 2004" ;
-    rdfs:comment "The bibliographic entry names the Second Edition of 28 October 2004. The structures ontology imported by the spine models XSD 1.1 Part 1, 5 April 2012, at 77beeda9d0cd3df1c685ccb9f5488ac4672c5889. The strings differ, so this record does not use cit:modeledBy. The import is the assigned owner of the element declaration. A schema-informed grammar is not a subclass of that declaration, and the declaration is not redeclared."@en .
+    rdfs:comment "The bibliographic entry names the Second Edition of 28 October 2004. The structures ontology imported by the spine models XSD 1.1 Part 1, 5 April 2012, at 8382c64c0db3ab3e34429a59ae107d6497d73014. The strings differ, so this record does not use cit:modeledBy. The import is the assigned owner of the element declaration. A schema-informed grammar is not a subclass of that declaration, and the declaration is not redeclared."@en .
 
 exi:xsd10DatatypesCitation a markup:Recommendation , markup:ReferencedPublication ;
     rdfs:label "XML Schema Part 2: Datatypes Second Edition"@en ;

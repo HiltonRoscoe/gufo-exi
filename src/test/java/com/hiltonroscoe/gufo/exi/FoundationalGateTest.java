@@ -47,6 +47,7 @@ class FoundationalGateTest {
     private static final String INFOSET_ITEMS = "https://hiltonroscoe.com/ns/gufo/infoset#information-items";
     private static final String XSDSTR = "https://hiltonroscoe.com/ns/gufo/xsdstr#";
     private static final String XSDSTR_COMPONENTS = "https://hiltonroscoe.com/ns/gufo/xsdstr#components";
+    private static final String XSDSTR_VALIDATION = "https://hiltonroscoe.com/ns/gufo/xsdstr#validation";
     private static final String XSDDT = "https://hiltonroscoe.com/ns/gufo/xsddt#";
     private static final String XSDDT_VALUES = "https://hiltonroscoe.com/ns/gufo/xsddt#values";
     private static final List<String> FORBIDDEN_IMPORTS = List.of(
@@ -82,6 +83,7 @@ class FoundationalGateTest {
             "imports-infoset",
             "imports-infoset-items",
             "imports-structures",
+            "imports-structures-components",
             "imports-datatypes",
             "imports-datatype-values",
             "stream-aligns-infoset",
@@ -127,15 +129,7 @@ class FoundationalGateTest {
                 ROOT.resolve("ontology/alignment.ttl"),
                 ROOT.resolve("ontology/examples.ttl"),
                 ROOT.resolve("ontology/references.ttl"));
-        var files = new ArrayList<Path>();
-        files.add(ROOT.resolve("ontology/foundational.ttl"));
-        files.add(ROOT.resolve("ontology/foundational-abox.ttl"));
-        // components.ttl disjoints Assertion with ValidationRun and does not declare
-        // ValidationRun. The validation module does. Union both, as that repository's
-        // gate does, instead of owl:imports of the components document.
-        files.add(sibling("gufo-xsd11-structures", "ontology", "components.ttl"));
-        files.add(sibling("gufo-xsd11-structures", "ontology", "validation.ttl"));
-        files.addAll(own.subList(2, own.size()));
+        var files = own;
         assertEquals(0, PublicationTransform.countSpecQuotes(NS + "specQuote", own));
         assertEquals(0, domainClassCount(spine));
         assertSpineImports();
@@ -173,9 +167,10 @@ class FoundationalGateTest {
         Path items = sibling("gufo-infoset", "ontology", "information-items.ttl");
         Path structures = sibling("gufo-xsd11-structures", "ontology", "foundational.ttl");
         Path components = sibling("gufo-xsd11-structures", "ontology", "components.ttl");
+        Path validation = sibling("gufo-xsd11-structures", "ontology", "validation.ttl");
         Path datatypes = sibling("gufo-xsd11-datatypes", "ontology", "foundational.ttl");
         Path values = sibling("gufo-xsd11-datatypes", "ontology", "values.ttl");
-        for (Path required : List.of(markup, citation, infoset, items, structures, components, datatypes, values)) {
+        for (Path required : List.of(markup, citation, infoset, items, structures, components, validation, datatypes, values)) {
             assertTrue(Files.isRegularFile(required),
                     "sibling ontology is required and was not found: " + required);
         }
@@ -192,7 +187,12 @@ class FoundationalGateTest {
                 new SupportOntology(INFOSET, infoset),
                 new SupportOntology(INFOSET_ITEMS, items),
                 new SupportOntology(XSDSTR, structures),
+                // The spine imports the components document. That document and the
+                // validation module import each other. The harness resolves an
+                // import only when that IRI is mapped, so the validation IRI is
+                // mapped here. Neither file is in the ontology file list.
                 new SupportOntology(XSDSTR_COMPONENTS, components),
+                new SupportOntology(XSDSTR_VALIDATION, validation),
                 new SupportOntology(XSDDT, datatypes),
                 new SupportOntology(XSDDT_VALUES, values)),
                 List.of(Bundled.gufoShapes()), cqs, coverage);
@@ -236,6 +236,7 @@ class FoundationalGateTest {
                 INFOSET,
                 INFOSET_ITEMS,
                 XSDSTR,
+                XSDSTR_COMPONENTS,
                 XSDDT,
                 XSDDT_VALUES), found);
     }
@@ -290,6 +291,8 @@ class FoundationalGateTest {
                 "xsdstr:ElementDeclaration a owl:Class",
                 "xsdstr:AttributeDeclaration a owl:Class",
                 "xsdstr:ComplexTypeDefinition a owl:Class",
+                "xsdstr:ValidationRun a owl:Class",
+                "<https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationRun> a owl:Class",
                 "xml11:Element a owl:Class",
                 "xml1:Element a owl:Class",
                 "xml1:Document a owl:Class",
