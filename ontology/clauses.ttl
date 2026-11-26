@@ -1,0 +1,594 @@
+@prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/exi#clauses> a owl:Ontology ;
+    dc:title "gUFO-EXI clause manifest"@en ;
+    rdfs:comment "Leaves of this claim. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Non-normative appendices G through J of the format, and the non-normative appendices of the profile and of Canonical EXI, are not leaves."@en .
+
+exi:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "1 Introduction"@en .
+
+exi:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "EXI Header"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "5 EXI Header"@en .
+
+exi:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ;
+    cov:clauseTitle "Encoding EXI Streams"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "6 Encoding EXI Streams"@en .
+
+exi:Clause-7 a cov:Clause ;
+    cov:clauseNumber "7" ;
+    cov:clauseTitle "Representing Event Content"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "7 Representing Event Content"@en .
+
+exi:Clause-8 a cov:Clause ;
+    cov:clauseNumber "8" ;
+    cov:clauseTitle "EXI Grammars"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "8 EXI Grammars"@en .
+
+exi:Clause-9 a cov:Clause ;
+    cov:clauseNumber "9" ;
+    cov:clauseTitle "EXI Compression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "9 EXI Compression"@en .
+
+exi:Clause-10 a cov:Clause ;
+    cov:clauseNumber "10" ;
+    cov:clauseTitle "Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "10 Conformance"@en .
+
+exi:Clause-F a cov:Clause ;
+    cov:clauseNumber "F" ;
+    cov:clauseTitle "Content Coding and Internet Media Type"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "F Content Coding and Internet Media Type"@en .
+
+exi:Clause-profile a cov:Clause ;
+    cov:clauseNumber "profile" ;
+    cov:clauseTitle "EXI Profile"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "profile EXI Profile"@en .
+
+exi:Clause-c14n a cov:Clause ;
+    cov:clauseNumber "c14n" ;
+    cov:clauseTitle "Canonical EXI"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "c14n Canonical EXI"@en .
+
+exi:Clause-member-drafts a cov:Clause ;
+    cov:clauseNumber "member-drafts" ;
+    cov:clauseTitle "Working Drafts and earlier drafts"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "member-drafts Working Drafts and earlier drafts"@en .
+
+exi:Clause-1_0 a cov:Clause ;
+    cov:parentClause exi:Clause-1 ;
+    cov:clauseNumber "1.0" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "1.0 Introduction"@en .
+
+exi:Clause-1_1 a cov:Clause ;
+    cov:parentClause exi:Clause-1 ;
+    cov:clauseNumber "1.1" ;
+    cov:clauseTitle "History and Design"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "1.1 History and Design"@en .
+
+exi:Clause-1_2 a cov:Clause ;
+    cov:parentClause exi:Clause-1 ;
+    cov:clauseNumber "1.2" ;
+    cov:clauseTitle "Notational Conventions and Terminology"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "1.2 Notational Conventions and Terminology"@en .
+
+exi:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Design Principles"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "2 Design Principles"@en .
+
+exi:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Basic Concepts"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3 Basic Concepts"@en .
+
+exi:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "EXI Streams"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4 EXI Streams"@en .
+
+exi:Clause-5_1 a cov:Clause ;
+    cov:parentClause exi:Clause-5 ;
+    cov:clauseNumber "5.1" ;
+    cov:clauseTitle "EXI Cookie"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1 EXI Cookie"@en .
+
+exi:Clause-5_2 a cov:Clause ;
+    cov:parentClause exi:Clause-5 ;
+    cov:clauseNumber "5.2" ;
+    cov:clauseTitle "Distinguishing Bits"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2 Distinguishing Bits"@en .
+
+exi:Clause-5_3 a cov:Clause ;
+    cov:parentClause exi:Clause-5 ;
+    cov:clauseNumber "5.3" ;
+    cov:clauseTitle "EXI Format Version"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3 EXI Format Version"@en .
+
+exi:Clause-5_4 a cov:Clause ;
+    cov:parentClause exi:Clause-5 ;
+    cov:clauseNumber "5.4" ;
+    cov:clauseTitle "EXI Options"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.4 EXI Options"@en .
+
+exi:Clause-6_1 a cov:Clause ;
+    cov:parentClause exi:Clause-6 ;
+    cov:clauseNumber "6.1" ;
+    cov:clauseTitle "Determining Event Codes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "6.1 Determining Event Codes"@en .
+
+exi:Clause-6_2 a cov:Clause ;
+    cov:parentClause exi:Clause-6 ;
+    cov:clauseNumber "6.2" ;
+    cov:clauseTitle "Representing Event Codes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "6.2 Representing Event Codes"@en .
+
+exi:Clause-6_3 a cov:Clause ;
+    cov:parentClause exi:Clause-6 ;
+    cov:clauseNumber "6.3" ;
+    cov:clauseTitle "Fidelity Options"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "6.3 Fidelity Options"@en .
+
+exi:Clause-7_1 a cov:Clause ;
+    cov:parentClause exi:Clause-7 ;
+    cov:clauseNumber "7.1" ;
+    cov:clauseTitle "Built-in EXI Datatype Representations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1 Built-in EXI Datatype Representations"@en .
+
+exi:Clause-7_2 a cov:Clause ;
+    cov:parentClause exi:Clause-7 ;
+    cov:clauseNumber "7.2" ;
+    cov:clauseTitle "Enumerations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2 Enumerations"@en .
+
+exi:Clause-7_3 a cov:Clause ;
+    cov:parentClause exi:Clause-7 ;
+    cov:clauseNumber "7.3" ;
+    cov:clauseTitle "String Table"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "7.3 String Table"@en .
+
+exi:Clause-7_4 a cov:Clause ;
+    cov:parentClause exi:Clause-7 ;
+    cov:clauseNumber "7.4" ;
+    cov:clauseTitle "Datatype Representation Map"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "7.4 Datatype Representation Map"@en .
+
+exi:Clause-8_1 a cov:Clause ;
+    cov:parentClause exi:Clause-8 ;
+    cov:clauseNumber "8.1" ;
+    cov:clauseTitle "Grammar Notation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "8.1 Grammar Notation"@en .
+
+exi:Clause-8_2 a cov:Clause ;
+    cov:parentClause exi:Clause-8 ;
+    cov:clauseNumber "8.2" ;
+    cov:clauseTitle "Grammar Event Codes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2 Grammar Event Codes"@en .
+
+exi:Clause-8_3 a cov:Clause ;
+    cov:parentClause exi:Clause-8 ;
+    cov:clauseNumber "8.3" ;
+    cov:clauseTitle "Pruning Unneeded Productions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "8.3 Pruning Unneeded Productions"@en .
+
+exi:Clause-8_4 a cov:Clause ;
+    cov:parentClause exi:Clause-8 ;
+    cov:clauseNumber "8.4" ;
+    cov:clauseTitle "Built-in XML Grammars"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "8.4 Built-in XML Grammars"@en .
+
+exi:Clause-8_5 a cov:Clause ;
+    cov:parentClause exi:Clause-8 ;
+    cov:clauseNumber "8.5" ;
+    cov:clauseTitle "Schema-informed Grammars"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "8.5 Schema-informed Grammars"@en .
+
+exi:Clause-8_5_4 a cov:Clause ;
+    cov:parentClause exi:Clause-8 ;
+    cov:clauseNumber "8.5.4" ;
+    cov:clauseTitle "Deriving Schema-informed Grammars"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "8.5.4 Deriving Schema-informed Grammars"@en .
+
+exi:Clause-9_1 a cov:Clause ;
+    cov:parentClause exi:Clause-9 ;
+    cov:clauseNumber "9.1" ;
+    cov:clauseTitle "Blocks"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "9.1 Blocks"@en .
+
+exi:Clause-9_2 a cov:Clause ;
+    cov:parentClause exi:Clause-9 ;
+    cov:clauseNumber "9.2" ;
+    cov:clauseTitle "Channels"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "9.2 Channels"@en .
+
+exi:Clause-9_3 a cov:Clause ;
+    cov:parentClause exi:Clause-9 ;
+    cov:clauseNumber "9.3" ;
+    cov:clauseTitle "Compressed Streams"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "9.3 Compressed Streams"@en .
+
+exi:Clause-10_1 a cov:Clause ;
+    cov:parentClause exi:Clause-10 ;
+    cov:clauseNumber "10.1" ;
+    cov:clauseTitle "EXI Stream Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "10.1 EXI Stream Conformance"@en .
+
+exi:Clause-10_2 a cov:Clause ;
+    cov:parentClause exi:Clause-10 ;
+    cov:clauseNumber "10.2" ;
+    cov:clauseTitle "EXI Processor Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "10.2 EXI Processor Conformance"@en .
+
+exi:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ;
+    cov:clauseTitle "Infoset Mapping"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "B Infoset Mapping"@en .
+
+exi:Clause-C a cov:Clause ;
+    cov:clauseNumber "C" ;
+    cov:clauseTitle "XML Schema for EXI Options Document"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "C XML Schema for EXI Options Document"@en .
+
+exi:Clause-D a cov:Clause ;
+    cov:clauseNumber "D" ;
+    cov:clauseTitle "Initial Entries in String Table Partitions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "D Initial Entries in String Table Partitions"@en .
+
+exi:Clause-E a cov:Clause ;
+    cov:clauseNumber "E" ;
+    cov:clauseTitle "Deriving Character Sets from XML Schema Regular Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "E Deriving Character Sets from XML Schema Regular Expressions"@en .
+
+exi:Clause-F_1 a cov:Clause ;
+    cov:parentClause exi:Clause-F ;
+    cov:clauseNumber "F.1" ;
+    cov:clauseTitle "Content Coding"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "F.1 Content Coding"@en .
+
+exi:Clause-F_2 a cov:Clause ;
+    cov:parentClause exi:Clause-F ;
+    cov:clauseNumber "F.2" ;
+    cov:clauseTitle "Internet Media Type"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "F.2 Internet Media Type"@en .
+
+exi:Clause-profile-1 a cov:Clause ;
+    cov:parentClause exi:Clause-profile ;
+    cov:clauseNumber "profile-1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "profile-1 Introduction"@en .
+
+exi:Clause-profile-2 a cov:Clause ;
+    cov:parentClause exi:Clause-profile ;
+    cov:clauseNumber "profile-2" ;
+    cov:clauseTitle "Outline"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "profile-2 Outline"@en .
+
+exi:Clause-profile-3 a cov:Clause ;
+    cov:parentClause exi:Clause-profile ;
+    cov:clauseNumber "profile-3" ;
+    cov:clauseTitle "Grammar Capping"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "profile-3 Grammar Capping"@en .
+
+exi:Clause-profile-3_1 a cov:Clause ;
+    cov:parentClause exi:Clause-profile ;
+    cov:clauseNumber "profile-3.1" ;
+    cov:clauseTitle "Grammar Learning Disabling Mechanism"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "profile-3.1 Grammar Learning Disabling Mechanism"@en .
+
+exi:Clause-profile-3_2 a cov:Clause ;
+    cov:parentClause exi:Clause-profile ;
+    cov:clauseNumber "profile-3.2" ;
+    cov:clauseTitle "Grammar Learning Disabling Parameters"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "profile-3.2 Grammar Learning Disabling Parameters"@en .
+
+exi:Clause-profile-4 a cov:Clause ;
+    cov:parentClause exi:Clause-profile ;
+    cov:clauseNumber "profile-4" ;
+    cov:clauseTitle "Local Value Capping"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "profile-4 Local Value Capping"@en .
+
+exi:Clause-profile-5 a cov:Clause ;
+    cov:parentClause exi:Clause-profile ;
+    cov:clauseNumber "profile-5" ;
+    cov:clauseTitle "Parameters representation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "profile-5 Parameters representation"@en .
+
+exi:Clause-profile-6_1 a cov:Clause ;
+    cov:parentClause exi:Clause-profile ;
+    cov:clauseNumber "profile-6.1" ;
+    cov:clauseTitle "EXI Profile Stream Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "profile-6.1 EXI Profile Stream Conformance"@en .
+
+exi:Clause-profile-6_2 a cov:Clause ;
+    cov:parentClause exi:Clause-profile ;
+    cov:clauseNumber "profile-6.2" ;
+    cov:clauseTitle "EXI Profile Processor Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "profile-6.2 EXI Profile Processor Conformance"@en .
+
+exi:Clause-c14n-1 a cov:Clause ;
+    cov:parentClause exi:Clause-c14n ;
+    cov:clauseNumber "c14n-1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "c14n-1 Introduction"@en .
+
+exi:Clause-c14n-2 a cov:Clause ;
+    cov:parentClause exi:Clause-c14n ;
+    cov:clauseNumber "c14n-2" ;
+    cov:clauseTitle "Canonical EXI Stream"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "c14n-2 Canonical EXI Stream"@en .
+
+exi:Clause-c14n-2_1 a cov:Clause ;
+    cov:parentClause exi:Clause-c14n ;
+    cov:clauseNumber "c14n-2.1" ;
+    cov:clauseTitle "Canonical EXI Options"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "c14n-2.1 Canonical EXI Options"@en .
+
+exi:Clause-c14n-3 a cov:Clause ;
+    cov:parentClause exi:Clause-c14n ;
+    cov:clauseNumber "c14n-3" ;
+    cov:clauseTitle "Canonical EXI Header"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "c14n-3 Canonical EXI Header"@en .
+
+exi:Clause-c14n-4_1 a cov:Clause ;
+    cov:parentClause exi:Clause-c14n ;
+    cov:clauseNumber "c14n-4.1" ;
+    cov:clauseTitle "EXI Alignment Options and Streams"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "c14n-4.1 EXI Alignment Options and Streams"@en .
+
+exi:Clause-c14n-4_2 a cov:Clause ;
+    cov:parentClause exi:Clause-c14n ;
+    cov:clauseNumber "c14n-4.2" ;
+    cov:clauseTitle "EXI Event Selection"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "c14n-4.2 EXI Event Selection"@en .
+
+exi:Clause-c14n-4_3 a cov:Clause ;
+    cov:parentClause exi:Clause-c14n ;
+    cov:clauseNumber "c14n-4.3" ;
+    cov:clauseTitle "EXI Content Handling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "c14n-4.3 EXI Content Handling"@en .
+
+exi:Clause-c14n-4_4 a cov:Clause ;
+    cov:parentClause exi:Clause-c14n ;
+    cov:clauseNumber "c14n-4.4" ;
+    cov:clauseTitle "Stream Order"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "c14n-4.4 Stream Order"@en .
+
+exi:Clause-c14n-4_5 a cov:Clause ;
+    cov:parentClause exi:Clause-c14n ;
+    cov:clauseNumber "c14n-4.5" ;
+    cov:clauseTitle "EXI Datatypes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "c14n-4.5 EXI Datatypes"@en .
+
+exi:Clause-best-practices a cov:Clause ;
+    cov:parentClause exi:Clause-member-drafts ;
+    cov:clauseNumber "best-practices" ;
+    cov:clauseTitle "EXI Best Practices"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "best-practices EXI Best Practices"@en .
+
+exi:Clause-impacts a cov:Clause ;
+    cov:parentClause exi:Clause-member-drafts ;
+    cov:clauseNumber "impacts" ;
+    cov:clauseTitle "EXI Impacts"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "impacts EXI Impacts"@en .
+
+exi:Clause-exi-cr-20091208 a cov:Clause ;
+    cov:parentClause exi:Clause-member-drafts ;
+    cov:clauseNumber "exi-cr-20091208" ;
+    cov:clauseTitle "EXI Format 1.0 Candidate Recommendation"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "exi-cr-20091208 EXI Format 1.0 Candidate Recommendation"@en .
+
+exi:Clause-profile-wd-20120731 a cov:Clause ;
+    cov:parentClause exi:Clause-member-drafts ;
+    cov:clauseNumber "profile-wd-20120731" ;
+    cov:clauseTitle "EXI Profile Working Draft"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "profile-wd-20120731 EXI Profile Working Draft"@en .

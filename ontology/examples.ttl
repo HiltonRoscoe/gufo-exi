@@ -1,0 +1,94 @@
+@prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/exi#examples> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/exi#profile> ,
+            <https://hiltonroscoe.com/ns/gufo/exi#canonical> ,
+            <https://hiltonroscoe.com/ns/gufo/exi#alignment> ;
+    dc:title "gUFO-EXI examples"@en ;
+    rdfs:comment """One language, one stream that is both a profile stream and a canonical stream, and one element declaration. The declaration is a powertype instance. It is not an information item. The three recommendations define that one language."""@en .
+
+exi:formatPublication a exi:ExiFormatRecommendation ;
+    rdfs:label "EXI Format 1.0 (Second Edition), 11 February 2014"@en ;
+    markup:defines exi:theLanguage .
+
+exi:profilePublication a exi:ExiProfileRecommendation ;
+    rdfs:label "EXI Profile, 9 September 2014"@en ;
+    markup:defines exi:theLanguage .
+
+exi:canonicalPublication a exi:CanonicalExiRecommendation ;
+    rdfs:label "Canonical EXI, 7 June 2018"@en ;
+    markup:defines exi:theLanguage .
+
+exi:theLanguage a exi:ExiLanguage ;
+    rdfs:label "the EXI language"@en .
+
+exi:orderDeclaration a owl:Class , xsdstr:ElementDeclaration , gufo:Type ;
+    rdfs:label "order element declaration"@en ;
+    rdfs:comment "A specific element declaration. It is an instance of the structures powertype and a higher-order type. An order element information item is an instance of this declaration."@en .
+
+exi:orderItem a infoset:ElementInformationItem , exi:orderDeclaration ;
+    rdfs:label "one order element information item"@en .
+
+exi:orderGrammar a exi:SchemaInformedElementGrammar ;
+    exi:usesElementDeclaration exi:orderDeclaration ;
+    rdfs:label "schema-informed grammar of the order declaration"@en .
+
+exi:sampleValue a xsddt:AtomicValue ;
+    rdfs:label "one atomic value carried by the stream"@en .
+
+exi:sampleInfoset a infoset:InformationSet ;
+    rdfs:label "the information set the sample stream encodes"@en .
+
+exi:sampleOptions a exi:CanonicalExiOptions ;
+    exi:strict true ;
+    rdfs:label "canonical options of the sample stream"@en .
+
+exi:sampleHeader a exi:ExiHeader ;
+    exi:hasOptions exi:sampleOptions ;
+    rdfs:label "header of the sample stream"@en .
+
+exi:sampleStart a exi:StartElementEvent ;
+    rdfs:label "start-element event of the sample body"@en .
+
+exi:sampleBody a exi:ExiBody ;
+    exi:hasEvent exi:sampleStart ;
+    rdfs:label "body of the sample stream"@en .
+
+exi:sampleTable a exi:StringTable ;
+    rdfs:label "string table of the sample stream"@en .
+
+exi:sampleParameters a exi:ProfileParameters ;
+    exi:maximumNumberOfBuiltInElementGrammars "32"^^xsd:nonNegativeInteger ;
+    rdfs:label "profile parameters of the sample stream"@en .
+
+exi:sampleStream a exi:ProfileStream , exi:CanonicalExiStream ;
+    exi:represents exi:sampleInfoset ;
+    exi:hasHeader exi:sampleHeader ;
+    exi:hasBody exi:sampleBody ;
+    exi:usesGrammar exi:orderGrammar ;
+    exi:hasStringTable exi:sampleTable ;
+    exi:hasProfileParameters exi:sampleParameters ;
+    rdfs:label "one profile stream that is also canonical"@en .
+
+exi:sampleProcessor a exi:ProfileProcessor ;
+    rdfs:label "one profile processor"@en .
+
+exi:sampleRun a exi:EncodingRun ;
+    exi:performedBy exi:sampleProcessor ;
+    exi:produces exi:sampleStream ;
+    rdfs:label "one encoding run"@en .
+
+exi:sampleCanonicalRun a exi:CanonicalizationRun ;
+    exi:performedBy exi:sampleProcessor ;
+    exi:producesCanonical exi:sampleStream ;
+    exi:canonicalizes exi:sampleInfoset ;
+    rdfs:label "one canonicalization run"@en .

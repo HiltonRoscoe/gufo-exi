@@ -1,0 +1,469 @@
+@prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# Infoset, T5. Cited edition "XML Information Set (Second Edition), 4 February 2004".
+# Modeled edition is that same string. No owner axiom of an information item is
+# false of the item this module uses. This module imports the infoset and does
+# not declare an information item.
+# An EXI stream is an abstract sequence of events that encodes an information
+# set. This owner axiom is false of the stream: an information item is one
+# description in the set, and the stream is not that description. The stream
+# is not a subclass of the information set, of an information item, or of a
+# document information item. Where the idea is the same, ontology/alignment.ttl
+# states markup:alignsWith. That triple is not a subclass.
+#
+# XML 1.0 and XML 1.1. The normative entries name XML 1.0 (Fifth Edition),
+# 26 November 2008, and XML 1.1 (Second Edition), 16 August 2006. An EXI
+# stream is not an XML document. This owner axiom is false of the stream: an
+# XML document is the markup. The stream is the event sequence that encodes
+# the information set. Not a subclass. This module does not import
+# https://hiltonroscoe.com/ns/gufo/xml# or https://hiltonroscoe.com/ns/gufo/xml11# .
+#
+# This repository does not import XQuery. EXI does not incorporate it.
+
+<https://hiltonroscoe.com/ns/gufo/exi#format> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/exi#> ;
+    dc:title "gUFO-EXI format"@en ;
+    rdfs:comment """EXI stream, header, events, options, processor, and encoding run. The stream aligns with the information set and is not an XML document. There is no class named Document."""@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Publications and the one language
+# ---------------------------------------------------------------------------
+
+exi:ExiFormatRecommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    owl:disjointWith exi:ExiProfileRecommendation , exi:CanonicalExiRecommendation ;
+    rdfs:label "EXI format recommendation"@en ;
+    skos:definition "The W3C Recommendation that states EXI Format 1.0 (Second Edition). The edition of 11 February 2014 is the tracked edition."@en ;
+    rdfs:comment "Object, then SubKind. The parent is markup:Recommendation."@en ;
+    cov:clauseNumber "1.0" .
+
+exi:ExiProfileRecommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    owl:disjointWith exi:CanonicalExiRecommendation ;
+    rdfs:label "EXI profile recommendation"@en ;
+    skos:definition "The W3C Recommendation of 9 September 2014 that limits dynamic memory used by an EXI processor. It is not a second language."@en ;
+    rdfs:comment "Object, then SubKind. The profile Working Draft of 31 July 2012 is an earlier draft and is not this class."@en ;
+    cov:clauseNumber "profile-1" .
+
+exi:CanonicalExiRecommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "Canonical EXI recommendation"@en ;
+    skos:definition "The W3C Recommendation of 7 June 2018 that selects one EXI stream for an information set. It is not a second language and not Canonical XML."@en ;
+    rdfs:comment "Object, then SubKind. Canonical XML 1.1 is a citation. This class is not that octet sequence."@en ;
+    cov:clauseNumber "c14n-1" .
+
+exi:ExiLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "EXI language"@en ;
+    skos:definition "The formal language of EXI streams, headers, events, and grammars. The profile and the canonical form restrict this language. They are not second languages."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "1.0" .
+
+# ---------------------------------------------------------------------------
+# The stream. Abstract. Not the information set. Not an XML document.
+# ---------------------------------------------------------------------------
+
+exi:ExiStream a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith infoset:InformationSet , infoset:InformationItem , infoset:DocumentInformationItem ;
+    rdfs:label "EXI stream"@en ;
+    skos:definition "An abstract sequence made of an EXI header and an EXI body. The body is a sequence of events. The stream encodes an information set and is not that set."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. This owner axiom is false of this class: an XML document is the markup. An EXI stream is not a subclass of an XML document. This module does not declare that class. The stream is not an information item and not a document information item. Those classes are not redeclared."@en ;
+    cov:clauseNumber "4" .
+
+exi:ExiHeader a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith exi:ExiStream , exi:ExiBody ;
+    rdfs:label "EXI header"@en ;
+    skos:definition "The opening part of an EXI stream. It carries the cookie when present, the distinguishing bits, the format version, and the options when present."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The header is not the stream."@en ;
+    cov:clauseNumber "5" .
+
+exi:ExiBody a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith exi:ExiStream ;
+    rdfs:label "EXI body"@en ;
+    skos:definition "The part of an EXI stream that follows the header and carries the events."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The body is not the stream and not the header."@en ;
+    cov:clauseNumber "4" .
+
+exi:ExiCookie a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "EXI cookie"@en ;
+    skos:definition "The optional distinguishing prefix of an EXI header that lets a reader recognize the stream without looking at the rest of the header."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "5.1" .
+
+exi:ExiFormatVersion a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "EXI format version"@en ;
+    skos:definition "The version marker in an EXI header. It names which edition of the format the stream uses."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The bit layout of the version field is recorded. The version itself is this class."@en ;
+    cov:clauseNumber "5.3" .
+
+exi:hasHeader a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has header"@en ;
+    skos:definition "Relates an EXI stream to its one header."@en ;
+    rdfs:domain exi:ExiStream ;
+    rdfs:range exi:ExiHeader ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "5" .
+
+exi:hasBody a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has body"@en ;
+    skos:definition "Relates an EXI stream to its one body."@en ;
+    rdfs:domain exi:ExiStream ;
+    rdfs:range exi:ExiBody ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "4" .
+
+exi:represents a owl:ObjectProperty ;
+    rdfs:label "represents"@en ;
+    skos:definition "Relates an EXI stream to the information set it encodes. The stream is not that set."@en ;
+    rdfs:domain exi:ExiStream ;
+    rdfs:range infoset:InformationSet ;
+    rdfs:comment "Not a relator. The information set is not redeclared."@en ;
+    cov:clauseNumber "B" .
+
+# ---------------------------------------------------------------------------
+# Events. Abstract terminals of a grammar. Not the encoding run.
+# ---------------------------------------------------------------------------
+
+exi:ExiEvent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "EXI event"@en ;
+    skos:definition "A terminal of an EXI grammar. An event is one step in the body. It is not the processor and not the run that writes the stream."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not an event in the gUFO sense: the encoding run is that event. This class is the grammar terminal."@en ;
+    cov:clauseNumber "3" .
+
+exi:StartDocumentEvent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:ExiEvent ;
+    owl:disjointWith infoset:DocumentInformationItem ;
+    rdfs:label "start-document event"@en ;
+    skos:definition "The EXI event that opens a document body."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "3" .
+
+exi:EndDocumentEvent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:ExiEvent ;
+    rdfs:label "end-document event"@en ;
+    skos:definition "The EXI event that closes a document body."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "3" .
+
+exi:StartElementEvent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:ExiEvent ;
+    owl:disjointWith infoset:ElementInformationItem ;
+    rdfs:label "start-element event"@en ;
+    skos:definition "The EXI event that opens an element. It aligns with an element information item and is not that item."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a subclass of infoset:ElementInformationItem. That class is not redeclared."@en ;
+    cov:clauseNumber "B" .
+
+exi:EndElementEvent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:ExiEvent ;
+    rdfs:label "end-element event"@en ;
+    skos:definition "The EXI event that closes the element opened by a start-element event."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "3" .
+
+exi:AttributeEvent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:ExiEvent ;
+    owl:disjointWith infoset:AttributeInformationItem ;
+    rdfs:label "attribute event"@en ;
+    skos:definition "The EXI event that carries one attribute. It aligns with an attribute information item and is not that item."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a subclass of infoset:AttributeInformationItem."@en ;
+    cov:clauseNumber "B" .
+
+exi:CharactersEvent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:ExiEvent ;
+    owl:disjointWith infoset:CharacterInformationItem ;
+    rdfs:label "characters event"@en ;
+    skos:definition "The EXI event that carries character content. It aligns with a character information item and is not that item."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a subclass of infoset:CharacterInformationItem."@en ;
+    cov:clauseNumber "B" .
+
+exi:NamespaceDeclarationEvent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:ExiEvent ;
+    owl:disjointWith infoset:NamespaceInformationItem ;
+    rdfs:label "namespace-declaration event"@en ;
+    skos:definition "The EXI event that carries one namespace binding. It aligns with a namespace information item and is not that item."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a subclass of infoset:NamespaceInformationItem. This module does not import a Namespaces ontology."@en ;
+    cov:clauseNumber "B" .
+
+exi:CommentEvent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:ExiEvent ;
+    owl:disjointWith infoset:CommentInformationItem ;
+    rdfs:label "comment event"@en ;
+    skos:definition "The EXI event that carries one comment when comments are preserved. It aligns with a comment information item and is not that item."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "B" .
+
+exi:ProcessingInstructionEvent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:ExiEvent ;
+    owl:disjointWith infoset:ProcessingInstructionInformationItem ;
+    rdfs:label "processing-instruction event"@en ;
+    skos:definition "The EXI event that carries one processing instruction when processing instructions are preserved."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a subclass of infoset:ProcessingInstructionInformationItem."@en ;
+    cov:clauseNumber "B" .
+
+exi:DocTypeEvent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:ExiEvent ;
+    owl:disjointWith infoset:DocumentTypeDeclarationInformationItem ;
+    rdfs:label "doctype event"@en ;
+    skos:definition "The EXI event that carries a document type declaration when that fidelity option is set."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a subclass of infoset:DocumentTypeDeclarationInformationItem."@en ;
+    cov:clauseNumber "B" .
+
+exi:EntityReferenceEvent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:ExiEvent ;
+    owl:disjointWith infoset:UnexpandedEntityReferenceInformationItem ;
+    rdfs:label "entity-reference event"@en ;
+    skos:definition "The EXI event that carries an unexpanded entity reference when the fidelity options keep it."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a subclass of infoset:UnexpandedEntityReferenceInformationItem."@en ;
+    cov:clauseNumber "B" .
+
+exi:SelfContainedEvent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:ExiEvent ;
+    rdfs:label "self-contained event"@en ;
+    skos:definition "The EXI event that marks a self-contained section of the body when that option is set."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The self-contained layout bits are recorded."@en ;
+    cov:clauseNumber "3" .
+
+[ a owl:AllDisjointClasses ;
+  owl:members (
+    exi:StartDocumentEvent
+    exi:EndDocumentEvent
+    exi:StartElementEvent
+    exi:EndElementEvent
+    exi:AttributeEvent
+    exi:CharactersEvent
+    exi:NamespaceDeclarationEvent
+    exi:CommentEvent
+    exi:ProcessingInstructionEvent
+    exi:DocTypeEvent
+    exi:EntityReferenceEvent
+    exi:SelfContainedEvent
+  )
+] .
+
+exi:hasEvent a owl:ObjectProperty ;
+    rdfs:label "has event"@en ;
+    skos:definition "Relates an EXI body to an event it carries."@en ;
+    rdfs:domain exi:ExiBody ;
+    rdfs:range exi:ExiEvent ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "4" .
+
+# ---------------------------------------------------------------------------
+# Options and alignment. Abstract settings, not qualities.
+# A quality would need an endurant to inhere in. These settings are abstract.
+# ---------------------------------------------------------------------------
+
+exi:ExiOptions a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "EXI options"@en ;
+    skos:definition "The option set carried by an EXI header: alignment, fidelity, strict mode, and the limits that bound tables and blocks."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a quality. The bit layout of the options document is recorded. The schema for that document is not re-axiomatized."@en ;
+    cov:clauseNumber "5.4" .
+
+exi:FidelityOptions a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:ExiOptions ;
+    rdfs:label "fidelity options"@en ;
+    skos:definition "The options that say whether comments, processing instructions, document type declarations, prefixes, and lexical values are kept in the stream."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "6.3" .
+
+exi:preservesComments a owl:DatatypeProperty ;
+    rdfs:label "preserves comments"@en ;
+    skos:definition "True when the fidelity options keep comment events."@en ;
+    rdfs:domain exi:FidelityOptions ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "A flag of an abstract option set. Not a quality and not hasQualityValue."@en ;
+    cov:clauseNumber "6.3" .
+
+exi:preservesProcessingInstructions a owl:DatatypeProperty ;
+    rdfs:label "preserves processing instructions"@en ;
+    skos:definition "True when the fidelity options keep processing-instruction events."@en ;
+    rdfs:domain exi:FidelityOptions ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "A flag of an abstract option set. Not a quality."@en ;
+    cov:clauseNumber "6.3" .
+
+exi:preservesDtds a owl:DatatypeProperty ;
+    rdfs:label "preserves document type declarations"@en ;
+    skos:definition "True when the fidelity options keep doctype and entity-reference events."@en ;
+    rdfs:domain exi:FidelityOptions ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "A flag of an abstract option set. Not a quality."@en ;
+    cov:clauseNumber "6.3" .
+
+exi:preservesPrefixes a owl:DatatypeProperty ;
+    rdfs:label "preserves prefixes"@en ;
+    skos:definition "True when the fidelity options keep the prefixes of namespace bindings."@en ;
+    rdfs:domain exi:FidelityOptions ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "A flag of an abstract option set. Not a quality."@en ;
+    cov:clauseNumber "6.3" .
+
+exi:preservesLexicalValues a owl:DatatypeProperty ;
+    rdfs:label "preserves lexical values"@en ;
+    skos:definition "True when the fidelity options keep the lexical form of a value rather than only the value itself."@en ;
+    rdfs:domain exi:FidelityOptions ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "A flag of an abstract option set. Not a quality. The value remains xsddt:AtomicValue."@en ;
+    cov:clauseNumber "6.3" .
+
+exi:strict a owl:DatatypeProperty ;
+    rdfs:label "strict"@en ;
+    skos:definition "True when the options select the strict schema-informed productions and omit the productions that would preserve comments, processing instructions, and other deviations."@en ;
+    rdfs:domain exi:ExiOptions ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "A flag of an abstract option set. Not a quality."@en ;
+    cov:clauseNumber "5.4" .
+
+exi:hasCookie a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has cookie"@en ;
+    skos:definition "Relates an EXI header to the cookie it carries, when the cookie is present."@en ;
+    rdfs:domain exi:ExiHeader ;
+    rdfs:range exi:ExiCookie ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "5.1" .
+
+exi:hasFormatVersion a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has format version"@en ;
+    skos:definition "Relates an EXI header to the format version it names."@en ;
+    rdfs:domain exi:ExiHeader ;
+    rdfs:range exi:ExiFormatVersion ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "5.3" .
+
+exi:hasOptions a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has options"@en ;
+    skos:definition "Relates an EXI header to the option set it carries, when the header includes options."@en ;
+    rdfs:domain exi:ExiHeader ;
+    rdfs:range exi:ExiOptions ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "5.4" .
+
+exi:AlignmentSetting a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "alignment setting"@en ;
+    skos:definition "One of the four ways an EXI stream packs bits: bit-packed, byte-aligned, pre-compression, or compression."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A closed set. Not a quality."@en ;
+    cov:clauseNumber "5.4" .
+
+exi:BitPackedAlignment a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:AlignmentSetting ;
+    owl:disjointWith exi:ByteAlignedAlignment , exi:PreCompressionAlignment , exi:CompressionAlignment ;
+    rdfs:label "bit-packed alignment"@en ;
+    skos:definition "The alignment that packs event codes and values on bit boundaries."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "5.4" .
+
+exi:ByteAlignedAlignment a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:AlignmentSetting ;
+    owl:disjointWith exi:PreCompressionAlignment , exi:CompressionAlignment ;
+    rdfs:label "byte-aligned alignment"@en ;
+    skos:definition "The alignment that starts each event code on a byte boundary."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "5.4" .
+
+exi:PreCompressionAlignment a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:AlignmentSetting ;
+    owl:disjointWith exi:CompressionAlignment ;
+    rdfs:label "pre-compression alignment"@en ;
+    skos:definition "The alignment that groups values into channels without applying the compression coding."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Canonical EXI uses this setting where the general format would have used compression."@en ;
+    cov:clauseNumber "5.4" .
+
+exi:CompressionAlignment a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:AlignmentSetting ;
+    rdfs:label "compression alignment"@en ;
+    skos:definition "The alignment that groups values into channels and then applies the compression coding."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The compression coding is recorded. It is not an OWL axiom."@en ;
+    cov:clauseNumber "9" .
+
+exi:usesAlignment a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "uses alignment"@en ;
+    skos:definition "Relates an EXI stream to its one alignment setting."@en ;
+    rdfs:domain exi:ExiStream ;
+    rdfs:range exi:AlignmentSetting ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "5.4" .
+
+# ---------------------------------------------------------------------------
+# Processor and the encoding run. The run is an event. The processor is not.
+# ---------------------------------------------------------------------------
+
+exi:ExiProcessor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith exi:EncodingRun , exi:CanonicalizationRun ;
+    rdfs:label "EXI processor"@en ;
+    skos:definition "A program that writes and reads EXI streams. It is an object. It is not the encoding run and not the canonicalization run."@en ;
+    rdfs:comment "Object, then Kind, under functional complex. A processor is a functional complex of implementation parts. It is not an event."@en ;
+    cov:clauseNumber "10.2" .
+
+exi:ConformingExiProcessor a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf exi:ExiProcessor ;
+    rdfs:label "conforming EXI processor"@en ;
+    skos:definition "An EXI processor that meets the responsibilities the format recommendation states for the options it claims."@en ;
+    rdfs:comment "Object, then SubKind. The parent kind is ExiProcessor."@en ;
+    cov:clauseNumber "10.2" .
+
+exi:ConformingExiStream a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:ExiStream ;
+    rdfs:label "conforming EXI stream"@en ;
+    skos:definition "An EXI stream that satisfies the stream conformance rules of the format recommendation."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. No owner axiom of an EXI stream is false of a conforming stream. Every conforming stream is an EXI stream."@en ;
+    cov:clauseNumber "10.1" .
+
+exi:EncodingRun a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith exi:ExiProcessor , exi:ExiStream ;
+    rdfs:label "encoding run"@en ;
+    skos:definition "An event in which an EXI processor writes or reads one EXI stream."@en ;
+    rdfs:comment "Event, then EventType. The processor is an object. The stream is an abstract individual. This event is neither of those."@en ;
+    cov:clauseNumber "10.2" .
+
+exi:performedBy a owl:ObjectProperty ;
+    rdfs:label "performed by"@en ;
+    skos:definition "Relates an encoding run or a canonicalization run to the EXI processor that performs it."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( exi:EncodingRun exi:CanonicalizationRun ) ] ;
+    rdfs:range exi:ExiProcessor ;
+    rdfs:comment "Not a relator. The run is the event and the processor is the object."@en ;
+    cov:clauseNumber "10.2" .
+
+exi:produces a owl:ObjectProperty ;
+    rdfs:label "produces"@en ;
+    skos:definition "Relates an encoding run to the EXI stream it writes or reads."@en ;
+    rdfs:domain exi:EncodingRun ;
+    rdfs:range exi:ExiStream ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "10.2" .
+
+exi:ExiMediaType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "EXI media type"@en ;
+    skos:definition "The media type that identifies an EXI payload. The registration text cites RFC 3023. This class is not a second media-type ontology."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. RFC 7303 is a later media-type specification and is not the cited edition, so it is not imported."@en ;
+    cov:clauseNumber "F.2" .
+
+exi:ContentCoding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "EXI content coding"@en ;
+    skos:definition "The content-coding token that identifies an EXI body on a transport that uses content codings."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "F.1" .

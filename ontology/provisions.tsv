@@ -1,0 +1,122 @@
+1-2-notational-conventions-and-terminology	MUST	The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, MAY, and OPTIONAL, when they appear EMPHASIZED in this document, are to be interpreted as described in RFC 2119 [IETF RFC 2119] .
+4-exi-streams	MUST	The uri of a NS event with its local-element-ns flag set to true MUST match the uri of the associated SE event.
+4-exi-streams	SHOULD NOT	As prescribed by Table B-2 and Table B-11 , [namespace attributes] representing namespace declarations are mapped to NS events and SHOULD NOT be represented by AT events.
+4-exi-streams	SHOULD NOT	This also implies that the following AT events SHOULD NOT occur in EXI streams: (1) AT events with qname whose uri is "http://www.w3.org/2000/xmlns/"; (2) AT events with qname which has empty uri ("") and local name either of the form "xmlns" or "xmlns:*", where "*" represents a string with 0 or more characters.
+key-exiheader	MAY	[Definition:]&nbsp;&nbsp; An EXI header MAY start with an EXI Cookie , which is a four byte field that serves to indicate that the stream of which it is a part is an EXI stream.
+key-exiheader	RECOMMENDED	While the EXI cookie is optional, its use is RECOMMENDED in the EXI header when the EXI stream is exchanged in a context where a longer, more specific content-based datatype identifier is desired than that provided by the Distinguishing Bits , whose role is more narrowly focused on distinguishing EXI streams from XML documents.
+key-exiCookie	MAY	1 0 Unlike the optional EXI cookie that MAY occur to precede this field, the presence of Distinguishing Bits is REQUIRED in the EXI header.
+key-distinguishingbits	REQUIRED	An EXI processor that implements a final version of the EXI format specification is REQUIRED to process EXI streams that have a version field with its first bit set to 0 followed by a version number that corresponds to the version of the EXI specification the processor implements.
+key-distinguishingbits	MAY	For example, the EXI processor MAY reject such a stream outright or it MAY attempt to process the EXI body.
+key-distinguishingbits	MUST	EXI Format Version Examples EXI Format Version Field Description &nbsp;&nbsp;1 0000 &nbsp;&nbsp;Preview version 1 &nbsp;&nbsp;0 0000 &nbsp;&nbsp;Final version 1 &nbsp;&nbsp;0 1110 &nbsp;&nbsp;Final version 15 &nbsp;&nbsp;0 1111 0000 &nbsp;&nbsp;Final version 16 &nbsp;&nbsp;0 1111 0001 &nbsp;&nbsp;Final version 17 EXI processors conforming with the final version of this specification MUST use the 5-bit value 0 0000 as the version number.
+N67300	MUST	When EXI Options are present in the header, an EXI Processor MUST observe the specified options to process the EXI stream that follows.
+N67300	MAY	EXI processors MAY provide external means for applications or users to specify EXI Options when the EXI Options document is absent.
+N67300	MUST NOT	An EXI Options document consists only of an EXI body, and MUST NOT start with an EXI header.
+N67300	MUST	EXI processors MUST use the schema-informed grammars that stem from the schema in processing EXI options documents, beyond which there is no requirement as to the use of the schema, and implementations are free to use any methods to retrieve the instructions that observe the grammars for processing EXI options documents.
+N67300	MUST NOT	The "alignment" element MUST NOT appear in an EXI options document when the "compression" element is present.
+N67300	MUST NOT	As mentioned above, the "compression" element MUST NOT appear in an EXI options document when the "alignment" element is present.
+N67300	MUST NOT	The "strict" element MUST NOT appear in an EXI options document when one of "dtd", "prefixes", "comments", "pis" or "selfContained" element is present in the same options document.
+N67300	MUST NOT	The elements "dtd", "prefixes", "comments" and "pis" MUST NOT appear in an EXI options document when the "strict" element is present in the same options document.
+N67300	MUST NOT	The "selfContained" element MUST NOT appear in an EXI options document when one of "compression", "pre-compression" or "strict" elements are present in the same options document.
+N67300	MUST	When the schemaId option is absent (i.e., undefined), no statement is made about the schema information used to encode the EXI body and this information MUST be communicated out of band.
+N67300	MUST NOT	The user defined meta-data MUST NOT be interpreted in a way that alters or extends the EXI data format defined in this specification.
+key-userMetaData	SHOULD	Otherwise, when the grammar in effect is a schema-informed element grammar or a schema-informed type grammar (see 8.5.4 Schema-informed Element and Type Grammars ), the remaining attributes can occur in any order that is permitted by the grammar, though in practice they SHOULD occur in lexicographical order sorted first by qname local-name then by qname uri for achieving better compactness, where a qname is a qname of an attribute.
+N68588	MUST	As specified in section 8.3 Pruning Unneeded Productions , EXI processors MUST use these fidelity options to prune productions that match the associated events from the grammars, improving compactness and processing efficiency.
+N68588	SHOULD	Fidelity options Fidelity option Effect Preserve.comments CM events can be preserved Preserve.pis PI events can be preserved Preserve.dtd DT and ER events can be preserved Preserve.prefixes NS events and namespace prefixes can be preserved Preserve.lexicalValues Lexical form of element and attribute values can be preserved in value content items When qualified names [Namespaces in XML 1.0] &nbsp; [Namespaces in XML 1.1] are used in the value s of AT or CH events in an EXI Stream, the Preserve.prefixes fidelity option SHOULD be turned on to enable the preservation of the NS prefix declarations used by these values.
+7-1-4-float	MUST NOT	Mantissa or exponent values outside of the respective accepted range MUST NOT be used in the Float datatype representation.
+7-1-6-unsigned-integer	SHOULD	EXI processors SHOULD support arbitrarily large Unsigned Integer values.
+7-1-6-unsigned-integer	MUST	EXI processors MUST support Unsigned Integer values less than 2147483648.
+N70409	MUST	If the given prefix does not exist in the associated partition, the QName MUST be part of an SE event and the prefix MUST be resolved by one of the NS events immediately following the SE event (see resolution rules below).
+7-3-string-table	MUST	A string table cannot be reused across multiple EXI streams; therefore, EXI processors MUST use a string table that is equivalent to the one that would have been newly created and pre-populated with initial values for processing each EXI stream.
+7-4-datatype-representation-map	MAY	However, [Definition:]&nbsp;&nbsp; EXI processors MAY provide the capability to specify alternate built-in EXI datatype representations or user-defined datatype representations for specific schema datatypes XS2 .
+7-4-datatype-representation-map	MAY	EXI processors that support Datatype Representation Maps MAY provide implementation specific means to define and install user-defined datatype representations.
+7-4-datatype-representation-map	MAY	EXI processors MAY also provide implementation specific means for applications or users to specify alternate built-in EXI datatype representations or user-defined datatype representations for representing specific schema datatypes.
+7-4-datatype-representation-map	MUST	When an EXI processor encodes an EXI stream using a Datatype Representation Map and the EXI Options part of the header is present, the EXI options part MUST specify all alternate datatype representations used in the EXI stream.
+7-4-datatype-representation-map	MAY	An EXI processor that attempts to decode an EXI stream that specifies a user-defined datatype representation in the EXI header that it does not recognize MAY report a warning, but this is not an error.
+7-4-datatype-representation-map	MUST	However, when an EXI processor encounters a typed value that was encoded by a user-defined datatype representation that it does not support, it MUST report an error.
+7-4-datatype-representation-map	MUST	The EXI options header, when it appears in an EXI stream, MUST include a "datatypeRepresentationMap" element for each schema datatype of which the descendant datatypes derived by restriction as well as itself are not represented using the default built-in EXI datatype representation.
+N72611	MAY	As discussed in section 6.3 Fidelity Options , applications MAY provide a set of fidelity options to specify the XML features they require.
+N72611	MUST	EXI processors MUST use these fidelity options to prune the productions of which the terminal symbols represent the events that are not required from the grammars, improving compactness and processing efficiency.
+N72611	MUST	Each time a production is removed from a grammar, the event codes of the other productions with the same non-terminal symbol on the left-hand side MUST be adjusted to keep them contiguous if its removal has left the remaining productions with non-contiguous event codes.
+8-4-3-built-in-element-grammar	MUST	When a xsi:type attribute appears in an element where the built-in element grammar is in effect, it MUST occur before any other AT events of the same element unless it is known that xsi:type attribute will not impact grammar selection.
+8-5-3-schema-informed-element-fragment-grammar	SHOULD	If the attribute value can be represented using the datatype representation associated with global-type , it SHOULD be represented using the datatype representation associated with global-type (see 7.
+8-5-3-schema-informed-element-fragment-grammar	MUST NOT	Note: When a schema-informed grammar is in effect, xsi:type and xsi:nil attributes MUST NOT be represented using AT(*) terminal.
+key-globalTypeGrammars	SHOULD	Character data that can be represented using the EXI datatype representation associated with the simple type definition SHOULD be represented this way.
+8-5-4-1-3-2-complex-type-grammars	MUST	G &nbsp;0,&nbsp;0&nbsp; : EE &nbsp; Note: &nbsp; When xsi:type and/or xsi:nil attributes appear in an element where schema-informed grammars are in effect, they MUST occur before any other AT events of the same element, with xsi:type placed before xsi:nil when they both occur.
+8-5-4-1-3-2-complex-type-grammars	SHOULD	If the attribute value can be represented using the datatype representation associated with global-type , it SHOULD be represented using the datatype representation associated with global-type (see 7.
+8-5-4-1-3-2-complex-type-grammars	MUST NOT	Note: When a schema-informed grammar is in effect, xsi:type and xsi:nil attributes MUST NOT be represented using AT(*) terminal.
+8-5-4-1-4-attribute-uses	SHOULD	Attributes that occur in schema-valid contexts that can be represented using the EXI datatype representation associated with the attribute's {type&nbsp;definition}, SHOULD be represented this way.
+8-5-4-4-1-adding-productions-when-strict-is-false	MUST	&nbsp; Note: &nbsp; When xsi:type and/or xsi:nil attributes appear in an element where schema-informed grammars are in effect, they MUST occur before any other attribute events of the same element, with xsi:type placed before xsi:nil when they both occur.
+8-5-4-4-1-adding-productions-when-strict-is-false	MUST	When xsi:type and/or xsi:nil attributes appear in an element where schema-informed grammars are in effect, they MUST occur before any other attribute events of the same element, with xsi:type placed before xsi:nil when they both occur.
+8-5-4-4-1-adding-productions-when-strict-is-false	SHOULD	If the attribute value can be represented using the datatype representation associated with global-type , it SHOULD be represented using the datatype representation associated with global-type (see 7.
+8-5-4-4-1-adding-productions-when-strict-is-false	MUST NOT	Note: When a schema-informed grammar is in effect, xsi:type and xsi:nil attributes MUST NOT be represented using AT(*) terminal.
+8-5-4-4-1-adding-productions-when-strict-is-false	MUST NOT	AT(*) [untyped value] terminal MUST NOT be used to represent xsi:type attributes.
+table-at-terminals	MUST	Note: &nbsp; When xsi:type or xsi:nil attributes appear in an element where schema-informed grammars are in effect with strict option value true , they MUST occur before any other attribute events of the same element.
+key-conformantExtendedExiStream	MUST	On the other hand, EXI stream decoders MUST support all format features described in this document as they are explained, except for the capability of handling Datatype Representation Map which is an optional feature.
+key-conformantExtendedExiStream	MUST	EXI stream decoders that do not implement Datatype Representation Map feature MUST report an error with a meaningful message upon encountering a "datatypeRepresentationMap" element while processing EXI options documents in EXI headers .
+f-1-content-coding	SHOULD	Protocols that can identify and negotiate the content coding of XML information independent of its media type, SHOULD use the content coding "exi" (case-insensitive) to convey the acceptance or actual use of EXI encoding for XML information.
+1-1-notational-conventions-and-terminology	MUST	The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, MAY, and OPTIONAL, when they appear EMPHASIZED in this document, are to be interpreted as described in RFC 2119 [IETF RFC 2119] .
+utcTime	MUST NOT	The EXI header has the following structure: [ EXI Cookie ] Distinguishing Bits Presence Bit for EXI Options EXI Format Version [EXI Options] [Padding Bits] A Canonical EXI Header MUST NOT begin with the optional EXI Cookie, and padding bits (if any) MUST always be represented as a sequence of 0 (zero) bits.
+utcTime	MUST	If the Canonical EXI Option omitOptionsDocument is equal to true the Presence Bit for EXI Options MUST be 0 (false) to indicate that the fifth part of the EXI Header, the EXI Options, is absent.
+utcTime	MUST	If the Canonical EXI Option omitOptionsDocument is equal to false , the Presence Bit for the EXI Options MUST be 1 (true) to indicate the EXI Options are present.
+utcTime	MUST	That said, the subsequently described canonicalization steps expect as input a set of EXI Options (or respectively an EXI options document) and produce as output a canonicalized set of EXI options that MUST be represented as 4.
+utcTime	MUST	A canonical EXI Options document MUST respect the following constraints.
+utcTime	MUST	An EXI Options element blockSize that matches the default value (i.e., <blockSize>1000000</blockSize>) MUST be omitted.
+utcTime	MUST	The element blockSize MUST be omitted if neither compression nor pre-compress is present.
+utcTime	MUST	When the alignment option compression is set, pre-compress MUST be used instead of compression .
+utcTime	MUST	When the value of the Preserve.lexicalValues fidelity option is true the element datatypeRepresentationMap MUST be omitted.
+utcTime	MUST	Moreover, the EXI event sequence of each nested element MUST be Start Element (SE) followed by End Element (EE).
+utcTime	MUST	Mappings that match the default built-in EXI datatype representations map (e.g., {http://www.w3.org/2001/XMLSchema}base64Binary &rarr; {http://www.w3.org/2009/exi}base64Binary) MUST be omitted.
+utcTime	MUST NOT	The user defined meta-data MUST NOT be used unless it conveys a convention used by the application.
+utcTime	MUST	The associated exi:p element MUST always be represented using the following sequence of EXI events: A SE(exi:p) event, followed by an AT(xsi:type)="xsd:decimal" event, followed by a CH event, followed by an EE event.
+utcTime	MUST	lesscommon, uncommon, alignment, datatypeRepresentationMap, preserve and common) MUST be omitted unless there is at least one nested element according to the previous steps.
+4-1-exi-alignment-options-and-streams	MUST	If used, the padding bits in a Canonical EXI stream MUST always be represented as a sequence of 0 (zero) bits.
+4-2-exi-event-selection	MUST	Canonical EXI processors MUST follow a two step process for selecting the one valid event(-code): 4.2.1 Select productions according to specific conventions 4.2.2 Use the event that matches most precisely
+4-2-1-select-productions-according-to-specific-conventions	MUST	Canonical EXI processors MUST use xsd:anyType.
+4-2-2-use-the-event-that-matches-most-precisely	MUST	After excluding productions that are not usable (according to the convention in use) a canonical EXI processor MUST use the event that matches the following prioritized heuristics most precisely.
+4-3-1-exclude-extraneous-events	MUST	Canonical EXI MUST exclude extraneous CH&nbsp;("") events unless they are required by the EXI grammar.
+4-3-1-exclude-extraneous-events	MUST	Canonical EXI MUST merge consecutive CH events to a single CH event.
+exampleSimpleTypeGrammar	SHALL	In general, Canonical EXI SHALL not change XML Information items.
+exampleSimpleTypeGrammar	MUST	Except as specified below, Canonical EXI MUST respect xml:space="preserve" .
+exampleSimpleTypeGrammar	MUST	When Preserve.lexicalValues is true CH [schema-typed value] and AT [schema-typed value] productions MUST be used in all cases given that the restricted character sets can represent any string value.
+4-3-2-1-simple-whitespace-data	MUST	When the grammar in effect is a schema-less grammar, then all whitespaces MUST be preserved.
+4-3-2-2-complex-whitespace-data	MUST	For complex data, whitespaces nodes (i.e., strings that consist solely of whitespaces) MUST be removed.
+4-4-stream-order	SHALL NOT	In general, a canonical EXI processor SHALL NOT change the order of the input sequence.
+4-4-stream-order	MUST	AT In addition, canonical EXI specifies that namespace declarations for a given element MUST be sorted lexicographically according to the NS prefix.
+4-4-stream-order	MUST	Further, canonical EXI strictly requires that an xsi:type or an xsi:nil attribute MUST occur before other AT events even if it does not impact grammar selection.
+4-4-stream-order	MUST	Moreover, attributes other than xsi:type and xsi:nil for a given element MUST be sorted lexicographically, first by qname local-name then by qname uri.
+4-5-exi-datatypes	MUST	Each value MUST be represented as a String with the associated restricted character set, if such a set is defined for the associated datatype representation (see Restricted Character Sets for Built-in EXI Datatype Representations ).
+4-5-exi-datatypes	MUST	String content items associated with a restricted character MUST also follow the rules described in 4.5.7 Restricted Character Sets .
+4-5-exi-datatypes	MUST	When the Preserve.lexicalValues option is false, a value content item MUST be represented with the associated datatype representation.
+4-5-1-unsigned-integer	SHOULD	EXI processors SHOULD support arbitrarily large Unsigned Integer values.
+4-5-1-unsigned-integer	MUST	EXI processors MUST support Unsigned Integer values less than 2147483648.
+4-5-1-unsigned-integer	MUST	Canonical EXI processors MUST use the Unsigned Integer datatype representation even if a value goes beyond the value 2147483647.
+4-5-2-enumeration	MUST	When there is more than one item that represents the same value in the enumeration, the value MUST be represented by using the first ordinal position that represents the value.
+4-5-3-decimal	MUST	The canonical EXI Decimal MUST respect the following constraint.
+4-5-3-decimal	MUST	The sign value MUST be zero (0) if both the integral portion and the fractional portion of the Decimal value are 0 (zero).
+4-5-4-float	MUST	The canonical EXI Float MUST respect the following constraints.
+4-5-4-float	MUST	If the mantissa is 0 and the exponent value is not -(2 14 ) the exponent MUST be 0.
+4-5-4-float	MUST	If the mantissa is not 0, mantissas MUST have no trailing zeros.
+4-5-4-float	MUST	If the exponent value is -(2 14 ) and the mantissa value is neither 1 nor -1, to indicate the special value not-a-number (NaN), the mantissa MUST be 0.
+4-5-4-float	MUST	Given an EXI Float value that consists of one integer representing its mantissa and the other integer representing its exponent, Canonical EXI processors MUST find an equivalent canonical EXI Float that satisfies the above constraints, where the rules of determining equivalence are described below.
+4-5-5-date-time	MUST	The canonical EXI Date-Time MUST respect the following constraints.
+4-5-5-date-time	MUST NOT	The Hour value used to compute the Time component MUST NOT be 24.
+4-5-5-date-time	MUST	The optional FractionalSecs component MUST be omitted if its value is zero.
+4-5-6-string-and-string-table	MUST NOT	A canonical EXI processor MUST NOT change the code points (see appendix C.2 No Unicode Normalization for the rationale).
+4-5-6-string-and-string-table	MUST	In Canonical EXI a string value MUST be represented using a compact identifier if possible.
+4-5-6-string-and-string-table	MUST	Unless a convention was indicated in 2.1 Canonical EXI Options by an application to dictate differently (e.g., EXI Profile parameter localValuePartitions set to "0"), EXI processors MUST first try to use the "local" compact identifier, and only when this is not successful then try to use the global compact identifier.
+4-5-6-string-and-string-table	MAY	When a string value is not found in the global or "local" value partition a processor MAY also need to follow the rules described in 4.5.7 Restricted Character Sets according to the given restricted character set, if available.
+4-5-6-string-and-string-table	MUST	Note that a Canonical EXI processor MUST also respect the XML schema whiteSpace facet , if defined.
+4-5-7-restricted-character-sets	MUST	The canonical representation dictates that characters from the restricted character set MUST use the according n -bit Unsigned Integer .
+4-5-7-restricted-character-sets	SHALL	Hence, only characters that are not in the set SHALL be represented by the n -bit Unsigned Integer N followed by the Unicode code point for each character represented as an Unsigned Integer.
+4-5-8-datatype-representation-map	MAY	Other specifications and/or groups making use of this feature MAY describe a canonical form.
+g-2-changes-from-last-call-working-draft	MUST	Changed the presence of the element schemaId in the Canonical EXI Header from "MUST" to "MAY" by describing the consequences in an accompanying warning (see 3.
+3-1-grammar-learning-disabling-mechanism	MUST	If an element E already has an xsi:type attribute and grammar learning is disabled for the grammar representing the element E, the xsi:type attribute value MUST refer to a known schema-informed grammar that can represent the given element.
+3-1-grammar-learning-disabling-mechanism	MUST	The xsi:type attribute event MUST always be represented by the AT(*) production whose event code length is 2.
+3-1-grammar-learning-disabling-mechanism	MUST	The xsi:type attribute event MUST always be represented by the AT(*) production whose event code length is 2.
+3-1-grammar-learning-disabling-mechanism	MUST	Even in the case where no production will be inserted in grammar G, implementations MUST behave as if grammar G is instantiated.
+3-1-grammar-learning-disabling-mechanism	SHOULD	As the cost of this second mechanism is generally higher than the first mechanism, this second mechanism SHOULD only be used if the first mechanism cannot be used.
+3-1-grammar-learning-disabling-mechanism	MAY	For all elements following this element E in the EXI stream and represented by the grammar G, an xsi:type attribute event MAY be inserted with the xsd:anyType value directly after the corresponding SE event.
+3-1-grammar-learning-disabling-mechanism	MUST	The xsi:type attribute event MUST always be represented by the AT(*) production whose event code length is 2.
+3-2-grammar-learning-disabling-parameters	MUST	Whenever the parameters are set, the rules above MUST be properly applied.
+conformantEXIProfileStream	MUST	On the other hand, a fully conforming EXI profile stream decoder MUST support any EXI parameter set.
+conformantEXIProfileStream	MUST	A partially conforming EXI profile stream encoder and/or a partially conforming EXI profile stream decoder , in turn, MUST support at least one EXI parameter set.

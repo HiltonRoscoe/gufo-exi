@@ -1,0 +1,150 @@
+@prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+
+# Citation-record module. Imports the citation vocabulary.
+# The spine does not import this vocabulary.
+# Infoset editions match, so the spine imports it. No information item is redeclared.
+# Structures and datatypes are imported by the spine at the assigned revisions.
+# Their bibliographic strings are the 2004 second editions. The ontologies model
+# the 2012 recommendations. Those strings differ, so these records do not use
+# cit:modeledBy. XML, Namespaces, Canonical XML, and XML Signature are not imports.
+# Best Practices and Impacts are Working Drafts. They are not axiomatized.
+# This module does not import XQuery.
+
+<https://hiltonroscoe.com/ns/gufo/exi#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ,
+            <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-EXI citation records"@en ;
+    rdfs:comment """Edition strings for documents incorporated by reference. No classes of those documents are declared here."""@en .
+
+cit:citedEdition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:modeledEdition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:modeledBy a owl:ObjectProperty .
+
+exi:infosetCitation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML Information Set"@en ;
+    cit:citedEdition "XML Information Set (Second Edition), 4 February 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/infoset#> ;
+    rdfs:comment "The bibliographic entry names the Second Edition of 4 February 2004 and also gives the undated address of the latest version. The dated edition is the modeled edition. Latest version is not a second edition. The spine imports the infoset. Information items are not redeclared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#> a owl:NamedIndividual ;
+    cit:modeledEdition "XML Information Set (Second Edition), 4 February 2004" .
+
+exi:xml10Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML 1.0"@en ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.0 (Fifth Edition), 26 November 2008, or the latest version" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "The bibliographic entry names the Fifth Edition of 26 November 2008 and also gives the undated address of the latest version. Latest version is not that dated edition. An EXI stream is not an XML document. No import. No subclass."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> a owl:NamedIndividual ;
+    cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .
+
+exi:xml11Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML 1.1"@en ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.1 (Second Edition), 16 August 2006, or the latest version" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml11#documents> ;
+    rdfs:comment "The bibliographic entry names the Second Edition of 16 August 2006 and also gives the undated address of the latest version. No import. An EXI stream is not an XML document."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml11#documents> a owl:NamedIndividual ;
+    cit:modeledEdition "XML 1.1 (Second Edition), 16 August 2006" .
+
+exi:xmlns10Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.0"@en ;
+    cit:citedEdition "Namespaces in XML 1.0 (Third Edition), 8 December 2009, or the latest version" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "The bibliographic entry names the Third Edition of 8 December 2009 and also gives the undated address of the latest version. No import."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> a owl:NamedIndividual ;
+    cit:modeledEdition "Namespaces in XML 1.0 (Third Edition, 8 December 2009)" .
+
+exi:xmlns11Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.1"@en ;
+    cit:citedEdition "Namespaces in XML 1.1 (Second Edition), 16 August 2006, or the latest version" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns11#> ;
+    rdfs:comment "The bibliographic entry names the Second Edition of 16 August 2006 and also gives the undated address of the latest version. No import."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#> a owl:NamedIndividual ;
+    cit:modeledEdition "Namespaces in XML 1.1 (Second Edition), 16 August 2006" .
+
+exi:xsd10StructuresCitation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 1: Structures Second Edition"@en ;
+    cit:citedEdition "XML Schema Part 1: Structures Second Edition, 28 October 2004" ;
+    rdfs:comment "The bibliographic entry names the Second Edition of 28 October 2004. The structures ontology imported by the spine models XSD 1.1 Part 1, 5 April 2012, at 8382c64c0db3ab3e34429a59ae107d6497d73014. The strings differ, so this record does not use cit:modeledBy. The import is the assigned owner of the element declaration. A schema-informed grammar is not a subclass of that declaration, and the declaration is not redeclared."@en .
+
+exi:xsd10DatatypesCitation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 2: Datatypes Second Edition"@en ;
+    cit:citedEdition "XML Schema Part 2: Datatypes Second Edition, 28 October 2004" ;
+    rdfs:comment "The bibliographic entry names the Second Edition of 28 October 2004. The value classes live in the datatypes ontology at 2d5a1163de507439da746c42cb012625c5a865ce, which models XSD 1.1 Part 2, 5 April 2012. The strings differ, so this record does not use cit:modeledBy. An atomic value is xsddt:AtomicValue. That class is not redeclared."@en .
+
+exi:rfc2119Citation a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    cit:citedEdition "RFC 2119, June 1999" ;
+    rdfs:comment "The bibliographic entry says June 1999. Requirement keywords. No ontology."@en .
+
+exi:rfc1951Citation a markup:ReferencedPublication ;
+    rdfs:label "RFC 1951"@en ;
+    cit:citedEdition "DEFLATE Compressed Data Format Specification version 1.3, May 1996" ;
+    rdfs:comment "The compression coding. No ontology. The block and the channel are classes. The coding algorithm is not an axiom."@en .
+
+exi:rfc3023Citation a markup:ReferencedPublication ;
+    rdfs:label "RFC 3023"@en ;
+    cit:citedEdition "XML Media Types, January 2001" ;
+    rdfs:comment "The media-type registration cites RFC 3023. RFC 7303 is a later media-type specification and is not this edition. No import."@en .
+
+exi:iso10646Citation a markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC 10646"@en ;
+    cit:citedEdition "ISO/IEC 10646-1:2000 and ISO/IEC 10646-2:2001, or a later edition" ;
+    rdfs:comment "The entry points at the latest version. The character-code chart is not axiomatized. The text is not pinned locally."@en .
+
+exi:unicodeCitation a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard"@en ;
+    cit:citedEdition "The Unicode Standard, Unicode Consortium, edition not dated in the bibliographic entry" ;
+    rdfs:comment "No dated edition in the entry. No ontology is imported under this name."@en .
+
+exi:ieee754Citation a markup:ReferencedPublication ;
+    rdfs:label "IEEE 754-2008"@en ;
+    cit:citedEdition "IEEE 754-2008, IEEE Standard for Floating-Point Arithmetic" ;
+    rdfs:comment "Float representations follow this standard. The text is not pinned locally. No ontology. The value remains xsddt:AtomicValue."@en .
+
+exi:relaxNgCitation a markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC 19757-2:2008"@en ;
+    cit:citedEdition "ISO/IEC 19757-2:2008, RELAX NG" ;
+    rdfs:comment "Informative reference. Schema-informed grammars in this ontology use the XSD structures owner. RELAX NG is not axiomatized and not imported."@en .
+
+exi:canonicalXmlCitation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "Canonical XML 1.1"@en ;
+    cit:citedEdition "Canonical XML Version 1.1, 2 May 2008" ;
+    rdfs:comment "Canonical EXI cites Canonical XML and is not that octet sequence. No import. A canonical EXI stream is not a subclass of a Canonical XML document."@en .
+
+exi:xmlSignatureCitation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML Signature 1.1"@en ;
+    cit:citedEdition "XML Signature Syntax and Processing Version 1.1, 11 April 2013" ;
+    rdfs:comment "Cited by Canonical EXI. No import. No class of a signature is declared here."@en .
+
+exi:exiCrCitation a markup:ReferencedPublication ;
+    rdfs:label "EXI Format 1.0 Candidate Recommendation"@en ;
+    cit:citedEdition "Efficient XML Interchange (EXI) Format 1.0, W3C Candidate Recommendation 8 December 2009" ;
+    rdfs:comment "Earlier draft in the member list. The tracked edition is the Recommendation of 11 February 2014. Not a second language and not axiomatized."@en .
+
+exi:profileWdCitation a markup:ReferencedPublication ;
+    rdfs:label "EXI Profile Working Draft"@en ;
+    cit:citedEdition "Efficient XML Interchange (EXI) Profile, W3C Working Draft 31 July 2012" ;
+    rdfs:comment "Earlier draft in the member list. The tracked edition is the Recommendation of 9 September 2014. Not a second language and not axiomatized."@en .
+
+exi:bestPracticesCitation a markup:ReferencedPublication ;
+    rdfs:label "EXI Best Practices"@en ;
+    cit:citedEdition "Efficient XML Interchange (EXI) Best Practices, W3C Working Draft 19 December 2007" ;
+    rdfs:comment "Working Draft in the member list. Recorded. Not axiomatized."@en .
+
+exi:impactsCitation a markup:ReferencedPublication ;
+    rdfs:label "EXI Impacts"@en ;
+    cit:citedEdition "Efficient XML Interchange (EXI) Impacts, W3C Working Draft 3 September 2008" ;
+    rdfs:comment "Working Draft in the member list. Recorded. Not axiomatized."@en .
