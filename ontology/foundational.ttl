@@ -1,0 +1,104 @@
+@prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# Tracks: Efficient XML Interchange (EXI) Format 1.0 (Second Edition),
+# W3C Recommendation 11 February 2014, together with the EXI Profile of
+# 9 September 2014 and Canonical EXI of 7 June 2018.
+# Namespace https://hiltonroscoe.com/ns/gufo/exi# . Prefix exi.
+#
+# An EXI stream aligns with the information set. It is not a subclass of an
+# XML document. This spine does not import
+#   https://hiltonroscoe.com/ns/gufo/xml#
+#   https://hiltonroscoe.com/ns/gufo/xml11#
+#   https://hiltonroscoe.com/ns/gufo/xmlns#
+#   https://hiltonroscoe.com/ns/gufo/xmlns11#
+#
+# Infoset. The bibliographic entry names XML Information Set (Second Edition),
+# 4 February 2004, and also gives the undated address of the latest version.
+# The dated edition is the modeled edition. Latest version is not a second
+# edition. This spine imports
+#   https://hiltonroscoe.com/ns/gufo/infoset#
+#   https://hiltonroscoe.com/ns/gufo/infoset#information-items
+# at gufo-infoset 79df01ee3c2f90f9bda295dac64bb0a4145d7ff6.
+# It does not redeclare information items.
+#
+# Schema-informed grammars use the XSD structures ontology. This spine imports
+#   https://hiltonroscoe.com/ns/gufo/xsdstr#
+# at 77beeda9d0cd3df1c685ccb9f5488ac4672c5889.
+# The element declaration is declared in xsdstr#components. That module disjoints
+# xsdstr:Assertion with xsdstr:ValidationRun and does not declare ValidationRun.
+# The validation module declares it. Importing the components document
+# therefore fails the OWL 2 DL profile on that undeclared class. The gate unions
+# ontology/components.ttl and ontology/validation.ttl from that checkout into the
+# reasoned ontology, which is how that repository reads them. This spine does
+# not redeclare the declaration. An element declaration there is a powertype
+# over element information items. It is not an element.
+# The bibliographic entry names XML Schema Part 1: Structures Second Edition,
+# 28 October 2004. The structures ontology models XSD 1.1 Part 1, 5 April 2012.
+# Those strings differ. The citation record does not use cit:modeledBy for that
+# pair. The import is the assigned owner of the declaration. A schema-informed
+# grammar is not a subclass of the declaration.
+#
+# Datatypes. The bibliographic entry names XML Schema Part 2: Datatypes
+# Second Edition, 28 October 2004. The value classes live in the datatypes
+# ontology that structures already imports:
+#   https://hiltonroscoe.com/ns/gufo/xsddt#
+#   https://hiltonroscoe.com/ns/gufo/xsddt#values
+# at 2d5a1163de507439da746c42cb012625c5a865ce.
+# An atomic value is xsddt:AtomicValue. A datatype is xsddt:Datatype.
+# A simple type definition is xsddt:SimpleTypeDefinition.
+# This spine does not redeclare those classes and does not declare a second
+# value class. The 2004 citation does not use cit:modeledBy.
+#
+# This repository does not wait on XQuery and does not import it.
+# It does not import https://hiltonroscoe.com/ns/gufo/xdm# ,
+# https://hiltonroscoe.com/ns/gufo/xpath-functions# , or
+# https://hiltonroscoe.com/ns/gufo/serialization# .
+# Best Practices (Working Draft 19 December 2007) and Impacts
+# (Working Draft 3 September 2008) are recorded and are not axiomatized.
+# No domain class is declared in this file. There is no class named Document.
+
+<https://hiltonroscoe.com/ns/gufo/exi#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ,
+            <https://hiltonroscoe.com/ns/gufo/infoset#> ,
+            <https://hiltonroscoe.com/ns/gufo/infoset#information-items> ,
+            <https://hiltonroscoe.com/ns/gufo/xsdstr#> ,
+            <https://hiltonroscoe.com/ns/gufo/xsddt#> ,
+            <https://hiltonroscoe.com/ns/gufo/xsddt#values> ;
+    dc:title "gUFO-EXI spine"@en ;
+    rdfs:comment """
+        Spine of EXI 1.0 (Second Edition), 11 February 2014, the EXI Profile
+        of 9 September 2014, and Canonical EXI of 7 June 2018.
+        Imports gUFO, markup, the infoset, the XSD 1.1 structures ontology, and
+        the datatype value classes those structures import.
+        The components module is unioned by the gate with the validation module.
+        It is not imported, because that module names ValidationRun without
+        declaring it.
+        No domain class is declared in this file.
+        An EXI stream aligns with the information set and is not a subclass of
+        an XML document. Information items are not redeclared.
+        An element declaration is a powertype in the structures ontology.
+        A schema-informed grammar uses that declaration and is not one.
+        An atomic value is the datatypes owner's abstract individual.
+        This repository does not import XQuery.
+        Best Practices and Impacts are Working Drafts and are not axiomatized.
+        Do not paste specification text.
+        exi:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+exi:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
+
+skos:definition a owl:AnnotationProperty .

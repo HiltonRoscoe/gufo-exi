@@ -1,0 +1,11 @@
+@prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Examples live in ontology/examples.ttl. This file stays free of domain individuals.
+
+<https://hiltonroscoe.com/ns/gufo/exi#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/exi#> ;
+    dc:title "gUFO-EXI spine examples"@en ;
+    rdfs:comment """Imports the spine. Domain examples are in ontology/examples.ttl."""@en .

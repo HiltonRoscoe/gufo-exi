@@ -1,0 +1,195 @@
+@prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# Structures, assigned owner. The bibliographic entry names XML Schema Part 1:
+# Structures Second Edition, 28 October 2004. gUFO-XSD Structures models
+# XSD 1.1 Part 1, 5 April 2012. The strings differ, so the citation record
+# does not use cit:modeledBy. Schema-informed grammars still use that
+# ontology. An element declaration is a powertype over element information
+# items. It is not an element. This owner axiom is false of a schema-informed
+# element grammar: the grammar is derived from the declaration, and the
+# declaration classifies element information items. The grammar is not a
+# subclass of xsdstr:ElementDeclaration and not a subclass of
+# infoset:ElementInformationItem. Neither class is redeclared.
+# A complex type definition is a powertype. A simple type definition is
+# xsddt:SimpleTypeDefinition. A type grammar is not a subclass of either.
+# An atomic value is xsddt:AtomicValue. This module does not redeclare it.
+# The production-by-production derivation is recorded. It is not an axiom.
+
+<https://hiltonroscoe.com/ns/gufo/exi#grammars> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/exi#format> ;
+    dc:title "gUFO-EXI grammars"@en ;
+    rdfs:comment """Built-in and schema-informed grammars. A schema-informed element grammar uses an element declaration and is not that declaration. Information items, declarations, and datatype classes are not redeclared."""@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+exi:ExiGrammar a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "EXI grammar"@en ;
+    skos:definition "A grammar that decides which events are possible at a point in an EXI stream and how those events are coded. The grammar is not the stream and not the encoding run."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "3" .
+
+exi:BuiltInGrammar a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:ExiGrammar ;
+    owl:disjointWith exi:SchemaInformedGrammar ;
+    rdfs:label "built-in EXI grammar"@en ;
+    skos:definition "An EXI grammar that accepts a document or a fragment without a schema. It learns productions as new element names appear."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. No owner axiom of an EXI grammar is false of a built-in grammar."@en ;
+    cov:clauseNumber "8.4" .
+
+exi:SchemaInformedGrammar a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:ExiGrammar ;
+    rdfs:label "schema-informed grammar"@en ;
+    skos:definition "An EXI grammar derived from a schema. It uses the structures ontology for element declarations and type definitions. It is not a declaration and not an element."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The element declaration is xsdstr:ElementDeclaration, a powertype, and is not redeclared. This class is not a subclass of that powertype."@en ;
+    cov:clauseNumber "8.5" .
+
+exi:SchemaInformedElementGrammar a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:SchemaInformedGrammar ;
+    owl:disjointWith xsdstr:ElementDeclaration , infoset:ElementInformationItem , exi:SchemaInformedTypeGrammar ;
+    rdfs:label "schema-informed element grammar"@en ;
+    skos:definition "A schema-informed grammar derived for one element declaration. The grammar evaluates the content of elements that the declaration classifies. The grammar is not the declaration and not the element information item."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. This owner axiom is false of this class: an element declaration is a powertype whose instances classify element information items. A grammar is not that powertype. xsdstr:ElementDeclaration and infoset:ElementInformationItem are not redeclared."@en ;
+    cov:clauseNumber "8.5" .
+
+exi:SchemaInformedTypeGrammar a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:SchemaInformedGrammar ;
+    owl:disjointWith xsdstr:ComplexTypeDefinition , xsddt:SimpleTypeDefinition ;
+    rdfs:label "schema-informed type grammar"@en ;
+    skos:definition "A schema-informed grammar derived for one type definition. The grammar is not the type definition. A complex type definition is a powertype. A simple type definition is the datatypes owner's class."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a subclass of xsdstr:ComplexTypeDefinition or xsddt:SimpleTypeDefinition. Those classes are not redeclared."@en ;
+    cov:clauseNumber "8.5" .
+
+exi:usesElementDeclaration a owl:ObjectProperty ;
+    rdfs:label "uses element declaration"@en ;
+    skos:definition "Relates a schema-informed element grammar to the element declaration it was derived from. The declaration is the structures owner's powertype."@en ;
+    rdfs:domain exi:SchemaInformedElementGrammar ;
+    rdfs:range xsdstr:ElementDeclaration ;
+    rdfs:comment "Not a relator. The declaration is not redeclared."@en ;
+    cov:clauseNumber "8.5" .
+
+exi:usesTypeDefinition a owl:ObjectProperty ;
+    rdfs:label "uses type definition"@en ;
+    skos:definition "Relates a schema-informed type grammar to the complex type definition or simple type definition it was derived from."@en ;
+    rdfs:domain exi:SchemaInformedTypeGrammar ;
+    rdfs:range [
+        a owl:Class ;
+        owl:unionOf ( xsdstr:ComplexTypeDefinition xsddt:SimpleTypeDefinition )
+    ] ;
+    rdfs:comment "Not a relator. Neither type class is redeclared."@en ;
+    cov:clauseNumber "8.5" .
+
+exi:usesGrammar a owl:ObjectProperty ;
+    rdfs:label "uses grammar"@en ;
+    skos:definition "Relates an EXI stream to a grammar that codes its events."@en ;
+    rdfs:domain exi:ExiStream ;
+    rdfs:range exi:ExiGrammar ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "8" .
+
+exi:GrammarProduction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "grammar production"@en ;
+    skos:definition "One production of an EXI grammar. The left-hand side is a nonterminal and the right-hand side names an event. The production is not the event code's bit field."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The event-code bit assignment is recorded."@en ;
+    cov:clauseNumber "8.1" .
+
+exi:StringTable a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "string table"@en ;
+    skos:definition "The table of strings a stream has already seen, split into URI, prefix, local-name, and value partitions. A later occurrence can cite an earlier entry."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The hit and miss procedure is recorded. The initial entries are a registry and are not a class per name."@en ;
+    cov:clauseNumber "7.3" .
+
+exi:UriPartition a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "URI partition"@en ;
+    skos:definition "The partition of a string table that stores namespace URIs."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "7.3" .
+
+exi:PrefixPartition a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "prefix partition"@en ;
+    skos:definition "The partition of a string table that stores prefixes for one URI."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "7.3" .
+
+exi:LocalNamePartition a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "local-name partition"@en ;
+    skos:definition "The partition of a string table that stores local names for one URI."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "7.3" .
+
+exi:ValuePartition a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "value partition"@en ;
+    skos:definition "The partition of a string table that stores values. A value in the table is xsddt:AtomicValue. This class is not that value."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. xsddt:AtomicValue is not redeclared."@en ;
+    cov:clauseNumber "7.3" .
+
+[ a owl:AllDisjointClasses ;
+  owl:members (
+    exi:UriPartition
+    exi:PrefixPartition
+    exi:LocalNamePartition
+    exi:ValuePartition
+  )
+] .
+
+exi:hasStringTable a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has string table"@en ;
+    skos:definition "Relates an EXI stream to its string table."@en ;
+    rdfs:domain exi:ExiStream ;
+    rdfs:range exi:StringTable ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "7.3" .
+
+exi:DatatypeRepresentationMap a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "datatype representation map"@en ;
+    skos:definition "A map from a datatype to the EXI representation used for its values. The datatype is xsddt:Datatype. The value is xsddt:AtomicValue. Neither class is redeclared."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The bit patterns of the representations are recorded."@en ;
+    cov:clauseNumber "7.4" .
+
+exi:representsDatatype a owl:ObjectProperty ;
+    rdfs:label "represents datatype"@en ;
+    skos:definition "Relates a datatype representation map to a datatype whose values use that representation."@en ;
+    rdfs:domain exi:DatatypeRepresentationMap ;
+    rdfs:range xsddt:Datatype ;
+    rdfs:comment "Not a relator. xsddt:Datatype is a gufo:Type and is not redeclared."@en ;
+    cov:clauseNumber "7.4" .
+
+exi:EnumerationRepresentation a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "enumeration representation"@en ;
+    skos:definition "The representation of a value that is one of a finite list of enumerations. The value remains xsddt:AtomicValue."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The bit width of the enumeration index is recorded."@en ;
+    cov:clauseNumber "7.2" .
+
+exi:Block a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "compression block"@en ;
+    skos:definition "A block of values grouped before a compression coding is applied."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The DEFLATE coding of a block is recorded."@en ;
+    cov:clauseNumber "9.1" .
+
+exi:Channel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith exi:Block ;
+    rdfs:label "compression channel"@en ;
+    skos:definition "A channel that collects values of one kind inside a compression block."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "9.2" .

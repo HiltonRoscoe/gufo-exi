@@ -1,0 +1,28 @@
+@prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Alignment only. markup:alignsWith is declared in gufo-markup.
+# This module does not declare it again.
+# An EXI stream encodes an information set. It is not that set.
+# This module does not import an XML ontology and does not align a stream
+# with an XML document. A start-document event is not aligned with a
+# document information item.
+
+<https://hiltonroscoe.com/ns/gufo/exi#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/exi#format> ;
+    dc:title "gUFO-EXI alignment"@en ;
+    rdfs:comment "Alignment only. Same idea, different constraints. Not a subclass and not an import of an XML ontology."@en .
+
+exi:ExiStream markup:alignsWith infoset:InformationSet .
+exi:StartElementEvent markup:alignsWith infoset:ElementInformationItem .
+exi:AttributeEvent markup:alignsWith infoset:AttributeInformationItem .
+exi:CharactersEvent markup:alignsWith infoset:CharacterInformationItem .
+exi:NamespaceDeclarationEvent markup:alignsWith infoset:NamespaceInformationItem .
+exi:CommentEvent markup:alignsWith infoset:CommentInformationItem .
+exi:ProcessingInstructionEvent markup:alignsWith infoset:ProcessingInstructionInformationItem .
+exi:DocTypeEvent markup:alignsWith infoset:DocumentTypeDeclarationInformationItem .
+exi:EntityReferenceEvent markup:alignsWith infoset:UnexpandedEntityReferenceInformationItem .

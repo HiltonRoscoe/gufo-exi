@@ -1,0 +1,345 @@
+@prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/exi#coverage> a owl:Ontology ;
+    dc:title "gUFO-EXI clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+exi:Coverage-1_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:ExiFormatRecommendation ;
+    rdfs:label "1.0 coverage"@en .
+
+exi:Coverage-1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 1.1 is a history of the working group. It names no construct that is a class of this ontology."@en ;
+    rdfs:label "1.1 coverage"@en .
+
+exi:Coverage-1_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 1.2 adopts the RFC 2119 keywords and the notation used to write grammars. The keyword meanings stay with RFC 2119, June 1999. The production the notation describes is the class in section 8.1, and the bit syntax of that notation is not an OWL axiom."@en ;
+    rdfs:label "1.2 coverage"@en .
+
+exi:Coverage-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 2 lists design objectives such as generality, compactness, and efficiency. Those objectives do not state a class, a property, or a disjointness axiom."@en ;
+    rdfs:label "2 coverage"@en .
+
+exi:Coverage-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:ExiGrammar ;
+    rdfs:label "3 coverage"@en .
+
+exi:Coverage-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:ExiStream ;
+    rdfs:label "4 coverage"@en .
+
+exi:Coverage-5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:ExiCookie ;
+    rdfs:label "5.1 coverage"@en .
+
+exi:Coverage-5_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The distinguishing bits are a fixed bit pattern in the header. OWL 2 DL does not state a bit field. The header that carries the bits is the class in section 5."@en ;
+    rdfs:label "5.2 coverage"@en .
+
+exi:Coverage-5_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:ExiFormatVersion ;
+    rdfs:label "5.3 coverage"@en .
+
+exi:Coverage-5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:ExiOptions ;
+    rdfs:label "5.4 coverage"@en .
+
+exi:Coverage-6_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Event codes are chosen by a procedure over the productions that share one nonterminal. That procedure is not an OWL class expression. The production is the class in section 8.1."@en ;
+    rdfs:label "6.1 coverage"@en .
+
+exi:Coverage-6_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Each event code is a sequence of one to three bit fields. OWL 2 DL does not state that bit layout. The production the code selects is the class in section 8.1."@en ;
+    rdfs:label "6.2 coverage"@en .
+
+exi:Coverage-6_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:FidelityOptions ;
+    rdfs:label "6.3 coverage"@en .
+
+exi:Coverage-7_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The built-in datatype representations are bit patterns for integers, decimals, floats, and dates. Float patterns follow IEEE 754-2008, which is not pinned as local text and has no ontology in this repository. The value remains xsddt:AtomicValue, and this ontology does not redeclare that class."@en ;
+    rdfs:label "7.1 coverage"@en .
+
+exi:Coverage-7_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:EnumerationRepresentation ;
+    rdfs:label "7.2 coverage"@en .
+
+exi:Coverage-7_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:StringTable ;
+    rdfs:label "7.3 coverage"@en .
+
+exi:Coverage-7_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:DatatypeRepresentationMap ;
+    rdfs:label "7.4 coverage"@en .
+
+exi:Coverage-8_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:GrammarProduction ;
+    rdfs:label "8.1 coverage"@en .
+
+exi:Coverage-8_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 8.2 assigns event-code integers to productions of one nonterminal. The assignment is a bit-allocation procedure, not a class axiom. The production is the class in section 8.1."@en ;
+    rdfs:label "8.2 coverage"@en .
+
+exi:Coverage-8_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Pruning deletes productions when fidelity options omit the corresponding events. Which productions disappear is a grammar rewrite. The fidelity flags are the datatype properties in section 6.3."@en ;
+    rdfs:label "8.3 coverage"@en .
+
+exi:Coverage-8_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:BuiltInGrammar ;
+    rdfs:label "8.4 coverage"@en .
+
+exi:Coverage-8_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:SchemaInformedGrammar ;
+    rdfs:label "8.5 coverage"@en .
+
+exi:Coverage-8_5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "8.5.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The schema-informed derivation walks each particle and builds productions. That walk is an algorithm over the structures component model. The grammar that results is the class in section 8.5. The element declaration it uses is xsdstr:ElementDeclaration, which this ontology does not redeclare."@en ;
+    rdfs:label "8.5.4 coverage"@en .
+
+exi:Coverage-9_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:Block ;
+    rdfs:label "9.1 coverage"@en .
+
+exi:Coverage-9_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:Channel ;
+    rdfs:label "9.2 coverage"@en .
+
+exi:Coverage-9_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "9.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A compressed stream applies the DEFLATE coding of RFC 1951 to the channels of a block. The coding algorithm is not an OWL axiom. The block and the channel are the classes in sections 9.1 and 9.2."@en ;
+    rdfs:label "9.3 coverage"@en .
+
+exi:Coverage-10_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:ConformingExiStream ;
+    rdfs:label "10.1 coverage"@en .
+
+exi:Coverage-10_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "10.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:ExiProcessor ;
+    rdfs:label "10.2 coverage"@en .
+
+exi:Coverage-B a cov:ClauseCoverage ;
+    cov:clauseNumber "B" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:ExiStream ;
+    rdfs:label "B coverage"@en .
+
+exi:Coverage-C a cov:ClauseCoverage ;
+    cov:clauseNumber "C" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix C is an XML Schema document for the options header. Axiomatizing that schema would restate element declarations. The options the schema spells are the class in section 5.4."@en ;
+    rdfs:label "C coverage"@en .
+
+exi:Coverage-D a cov:ClauseCoverage ;
+    cov:clauseNumber "D" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix D is a registry of initial string-table entries. A class for each registered string would copy the table. The partition classes are in section 7.3."@en ;
+    rdfs:label "D coverage"@en .
+
+exi:Coverage-E a cov:ClauseCoverage ;
+    cov:clauseNumber "E" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix E derives a character set from a regular expression. The derivation is a string procedure, not a class axiom."@en ;
+    rdfs:label "E coverage"@en .
+
+exi:Coverage-F_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "F.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:ContentCoding ;
+    rdfs:label "F.1 coverage"@en .
+
+exi:Coverage-F_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "F.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:ExiMediaType ;
+    rdfs:label "F.2 coverage"@en .
+
+exi:Coverage-profile-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "profile-1" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:ExiProfileRecommendation ;
+    rdfs:label "profile-1 coverage"@en .
+
+exi:Coverage-profile-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "profile-2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 2 of the profile outlines grammar capping and local-value capping. The mechanisms are the classes in sections 3 and 4. The outline adds no further axiom."@en ;
+    rdfs:label "profile-2 coverage"@en .
+
+exi:Coverage-profile-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "profile-3" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:GrammarCapping ;
+    rdfs:label "profile-3 coverage"@en .
+
+exi:Coverage-profile-3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "profile-3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:GrammarLearningDisabling ;
+    rdfs:label "profile-3.1 coverage"@en .
+
+exi:Coverage-profile-3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "profile-3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:ProfileParameters ;
+    rdfs:label "profile-3.2 coverage"@en .
+
+exi:Coverage-profile-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "profile-4" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:LocalValueCapping ;
+    rdfs:label "profile-4 coverage"@en .
+
+exi:Coverage-profile-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "profile-5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 5 of the profile states the header bits that carry the parameters. OWL 2 DL does not state that bit layout. The parameters are the class in section 3.2."@en ;
+    rdfs:label "profile-5 coverage"@en .
+
+exi:Coverage-profile-6_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "profile-6.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:ProfileStream ;
+    rdfs:label "profile-6.1 coverage"@en .
+
+exi:Coverage-profile-6_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "profile-6.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:ProfileProcessor ;
+    rdfs:label "profile-6.2 coverage"@en .
+
+exi:Coverage-c14n-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "c14n-1" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:CanonicalExiRecommendation ;
+    rdfs:label "c14n-1 coverage"@en .
+
+exi:Coverage-c14n-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "c14n-2" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:CanonicalExiStream ;
+    rdfs:label "c14n-2 coverage"@en .
+
+exi:Coverage-c14n-2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "c14n-2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:CanonicalExiOptions ;
+    rdfs:label "c14n-2.1 coverage"@en .
+
+exi:Coverage-c14n-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "c14n-3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 3 of Canonical EXI states the canonical header bit layout, including the options document. That layout is a bit procedure. The canonical options are the class in section 2.1."@en ;
+    rdfs:label "c14n-3 coverage"@en .
+
+exi:Coverage-c14n-4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "c14n-4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy exi:CanonicalExiStream ;
+    rdfs:label "c14n-4.1 coverage"@en .
+
+exi:Coverage-c14n-4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "c14n-4.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 4.2 selects one production when several match. The selection order is an algorithm. The production is the class in EXI section 8.1, and the canonical stream is the class in section 2."@en ;
+    rdfs:label "c14n-4.2 coverage"@en .
+
+exi:Coverage-c14n-4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "c14n-4.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 4.3 drops extraneous events and states whitespace handling. Which events are dropped is a selection procedure. The events are the classes in the format module."@en ;
+    rdfs:label "c14n-4.3 coverage"@en .
+
+exi:Coverage-c14n-4_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "c14n-4.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 4.4 fixes the order of events in the canonical body. That order is a sequence constraint OWL 2 DL does not state as a class axiom. The canonical stream is the class in section 2."@en ;
+    rdfs:label "c14n-4.4 coverage"@en .
+
+exi:Coverage-c14n-4_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "c14n-4.5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Section 4.5 canonicalizes datatype values, including floats under IEEE 754-2008. The numeric canonicalization steps are not OWL axioms, and the value remains xsddt:AtomicValue, which this ontology does not redeclare."@en ;
+    rdfs:label "c14n-4.5 coverage"@en .
+
+exi:Coverage-best-practices a cov:ClauseCoverage ;
+    cov:clauseNumber "best-practices" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Efficient XML Interchange (EXI) Best Practices, W3C Working Draft 19 December 2007, is in the member list. It is a Working Draft and is not a tracked recommendation. This ontology records the draft and does not give it classes."@en ;
+    rdfs:label "best-practices coverage"@en .
+
+exi:Coverage-impacts a cov:ClauseCoverage ;
+    cov:clauseNumber "impacts" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Efficient XML Interchange (EXI) Impacts, W3C Working Draft 3 September 2008, is in the member list. It is a Working Draft and is not a tracked recommendation. This ontology records the draft and does not give it classes."@en ;
+    rdfs:label "impacts coverage"@en .
+
+exi:Coverage-exi-cr-20091208 a cov:ClauseCoverage ;
+    cov:clauseNumber "exi-cr-20091208" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The Candidate Recommendation of 8 December 2009 is an earlier draft of the format. The tracked edition is the Recommendation of 11 February 2014. The draft is not a second language and has no classes of its own."@en ;
+    rdfs:label "exi-cr-20091208 coverage"@en .
+
+exi:Coverage-profile-wd-20120731 a cov:ClauseCoverage ;
+    cov:clauseNumber "profile-wd-20120731" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The Working Draft of 31 July 2012 is an earlier draft of the profile. The tracked edition is the Recommendation of 9 September 2014. The draft is not a second language and has no classes of its own."@en ;
+    rdfs:label "profile-wd-20120731 coverage"@en .

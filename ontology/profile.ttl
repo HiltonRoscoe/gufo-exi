@@ -1,0 +1,109 @@
+@prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# The EXI Profile of 9 September 2014 restricts EXI 1.0 (Second Edition).
+# No owner axiom of an EXI stream is false of a profile stream. Every profile
+# stream is an EXI stream. The profile adds grammar capping and local-value
+# capping. This owner axiom is false of unbounded built-in grammar learning:
+# the format permits it, and a profile stream that caps learning does not.
+# The profile is not a second language and not a subclass of an XML document.
+# The Working Draft of 31 July 2012 is an earlier draft. It is recorded and
+# is not this module. This module does not import XQuery.
+
+<https://hiltonroscoe.com/ns/gufo/exi#profile> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/exi#grammars> ;
+    dc:title "gUFO-EXI profile"@en ;
+    rdfs:comment """EXI Profile of 9 September 2014. A profile stream is an EXI stream with grammar capping and local-value capping. It is not a second language."""@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+exi:ProfileParameters a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "profile parameters"@en ;
+    skos:definition "The bounds a profile places on built-in grammar learning and on local value partitions. The bounds are numbers on an abstract parameter set, not qualities."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a quality. The header bits that carry the parameters are recorded."@en ;
+    cov:clauseNumber "profile-3.2" .
+
+exi:maximumNumberOfBuiltInElementGrammars a owl:DatatypeProperty ;
+    rdfs:label "maximum number of built-in element grammars"@en ;
+    skos:definition "The greatest number of built-in element grammars a profile processor may learn."@en ;
+    rdfs:domain exi:ProfileParameters ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:comment "A number on an abstract parameter set. Not a quality and not hasQualityValue."@en ;
+    cov:clauseNumber "profile-3.2" .
+
+exi:maximumNumberOfBuiltInProductions a owl:DatatypeProperty ;
+    rdfs:label "maximum number of built-in productions"@en ;
+    skos:definition "The greatest number of productions a profile processor may learn for a built-in element grammar."@en ;
+    rdfs:domain exi:ProfileParameters ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:comment "A number on an abstract parameter set. Not a quality."@en ;
+    cov:clauseNumber "profile-3.2" .
+
+exi:localValuePartitions a owl:DatatypeProperty ;
+    rdfs:label "local value partitions"@en ;
+    skos:definition "The bound on local value partitions a profile processor keeps."@en ;
+    rdfs:domain exi:ProfileParameters ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:comment "A number on an abstract parameter set. Not a quality."@en ;
+    cov:clauseNumber "profile-4" .
+
+exi:GrammarCapping a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "grammar capping"@en ;
+    skos:definition "The profile mechanism that stops built-in grammar learning once a stated bound is reached."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "profile-3" .
+
+exi:GrammarLearningDisabling a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:GrammarCapping ;
+    rdfs:label "grammar-learning disabling"@en ;
+    skos:definition "The profile mechanism that disables further learning of built-in element grammars."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "profile-3.1" .
+
+exi:LocalValueCapping a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith exi:GrammarCapping ;
+    rdfs:label "local value capping"@en ;
+    skos:definition "The profile mechanism that bounds how many local value partitions a processor keeps."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "profile-4" .
+
+exi:UnboundedBuiltInLearning a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:ExiStream ;
+    rdfs:label "unbounded built-in learning"@en ;
+    skos:definition "An EXI stream whose built-in grammars may learn without a profile cap. The format permits this. A profile stream does not."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. This is the feature a profile stream forbids. It is not itself a profile stream."@en ;
+    cov:clauseNumber "profile-3" .
+
+exi:ProfileStream a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf exi:ConformingExiStream ;
+    owl:disjointWith exi:UnboundedBuiltInLearning ;
+    rdfs:label "EXI profile stream"@en ;
+    skos:definition "A conforming EXI stream that also obeys grammar capping and local-value capping. Every profile stream is an EXI stream. It is not an XML document."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. No owner axiom of an EXI stream is false of a profile stream. This owner axiom is false of unbounded built-in learning: the format permits it, and this class does not."@en ;
+    cov:clauseNumber "profile-6.1" .
+
+exi:ProfileProcessor a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf exi:ConformingExiProcessor ;
+    rdfs:label "EXI profile processor"@en ;
+    skos:definition "A conforming EXI processor that honors a profile parameter set. It is an object. It is not the encoding run."@en ;
+    rdfs:comment "Object, then SubKind. The parent kind is ExiProcessor through ConformingExiProcessor. No owner axiom of an EXI processor is false of a profile processor."@en ;
+    cov:clauseNumber "profile-6.2" .
+
+exi:hasProfileParameters a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has profile parameters"@en ;
+    skos:definition "Relates a profile stream to the one parameter set that caps it."@en ;
+    rdfs:domain exi:ProfileStream ;
+    rdfs:range exi:ProfileParameters ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "profile-3.2" .

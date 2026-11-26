@@ -1,0 +1,266 @@
+@prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/exi#exi-cq> a owl:Ontology ;
+    dc:title "gUFO-EXI competency questions"@en ;
+    rdfs:comment "An EXI stream aligns with an information set and is not that set. A schema-informed grammar uses an element declaration and is not one. A profile stream and a canonical stream are EXI streams. The encoding run is an event. The processor is an object."@en .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-stream-aligns-infoset> a cq:Question ;
+    cq:id "stream-aligns-infoset" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX exi: <https://hiltonroscoe.com/ns/gufo/exi#>
+        PREFIX infoset: <https://hiltonroscoe.com/ns/gufo/infoset#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { exi:ExiStream markup:alignsWith infoset:InformationSet }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-one-language> a cq:Question ;
+    cq:id "one-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX exi: <https://hiltonroscoe.com/ns/gufo/exi#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+          exi:formatPublication markup:defines exi:theLanguage .
+          exi:profilePublication markup:defines exi:theLanguage .
+          exi:canonicalPublication markup:defines exi:theLanguage .
+          exi:theLanguage a exi:ExiLanguage .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-declaration-is-type> a cq:Question ;
+    cq:id "declaration-is-type" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
+        PREFIX infoset: <https://hiltonroscoe.com/ns/gufo/infoset#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+          xsdstr:ElementDeclaration a gufo:Type ;
+            gufo:categorizes infoset:ElementInformationItem .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-sample-declaration-is-type> a cq:Question ;
+    cq:id "sample-declaration-is-type" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX exi: <https://hiltonroscoe.com/ns/gufo/exi#>
+        PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { exi:orderDeclaration a xsdstr:ElementDeclaration , gufo:Type }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-sample-item-matches-declaration> a cq:Question ;
+    cq:id "sample-item-matches-declaration" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX exi: <https://hiltonroscoe.com/ns/gufo/exi#>
+        PREFIX infoset: <https://hiltonroscoe.com/ns/gufo/infoset#>
+        ASK { exi:orderItem a exi:orderDeclaration , infoset:ElementInformationItem }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-grammar-uses-declaration> a cq:Question ;
+    cq:id "grammar-uses-declaration" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX exi: <https://hiltonroscoe.com/ns/gufo/exi#>
+        ASK {
+          exi:orderGrammar a exi:SchemaInformedElementGrammar ;
+            exi:usesElementDeclaration exi:orderDeclaration .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-sample-stream> a cq:Question ;
+    cq:id "sample-stream" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX exi: <https://hiltonroscoe.com/ns/gufo/exi#>
+        PREFIX infoset: <https://hiltonroscoe.com/ns/gufo/infoset#>
+        ASK {
+          exi:sampleStream a exi:ExiStream , exi:ProfileStream , exi:CanonicalExiStream ;
+            exi:represents exi:sampleInfoset .
+          exi:sampleInfoset a infoset:InformationSet .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-run-is-event> a cq:Question ;
+    cq:id "run-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX exi: <https://hiltonroscoe.com/ns/gufo/exi#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { exi:sampleRun a gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-canonical-run-is-event> a cq:Question ;
+    cq:id "canonical-run-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX exi: <https://hiltonroscoe.com/ns/gufo/exi#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { exi:sampleCanonicalRun a gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-processor-is-object> a cq:Question ;
+    cq:id "processor-is-object" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX exi: <https://hiltonroscoe.com/ns/gufo/exi#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { exi:sampleProcessor a gufo:Object }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-atomic-value-is-abstract> a cq:Question ;
+    cq:id "atomic-value-is-abstract" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX exi: <https://hiltonroscoe.com/ns/gufo/exi#>
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { exi:sampleValue a xsddt:AtomicValue , gufo:AbstractIndividual }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-stream-not-document-item> a cq:Question ;
+    cq:id "stream-not-document-item" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left <https://hiltonroscoe.com/ns/gufo/exi#ExiStream> ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/infoset#DocumentInformationItem> .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-grammar-not-declaration> a cq:Question ;
+    cq:id "grammar-not-declaration" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left <https://hiltonroscoe.com/ns/gufo/exi#SchemaInformedElementGrammar> ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/xsdstr#ElementDeclaration> .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-grammar-not-element> a cq:Question ;
+    cq:id "grammar-not-element" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left <https://hiltonroscoe.com/ns/gufo/exi#SchemaInformedElementGrammar> ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/infoset#ElementInformationItem> .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-event-not-element> a cq:Question ;
+    cq:id "event-not-element" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left <https://hiltonroscoe.com/ns/gufo/exi#StartElementEvent> ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/infoset#ElementInformationItem> .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-run-not-processor> a cq:Question ;
+    cq:id "run-not-processor" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left <https://hiltonroscoe.com/ns/gufo/exi#EncodingRun> ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/exi#ExiProcessor> .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-profile-not-unbounded> a cq:Question ;
+    cq:id "profile-not-unbounded" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left <https://hiltonroscoe.com/ns/gufo/exi#ProfileStream> ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/exi#UnboundedBuiltInLearning> .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-canonical-not-compressed> a cq:Question ;
+    cq:id "canonical-not-compressed" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left <https://hiltonroscoe.com/ns/gufo/exi#CanonicalExiStream> ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/exi#CompressedExiStream> .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-builtin-not-schema> a cq:Question ;
+    cq:id "builtin-not-schema" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left <https://hiltonroscoe.com/ns/gufo/exi#BuiltInGrammar> ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/exi#SchemaInformedGrammar> .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-inconsistent-stream-as-document> a cq:Question ;
+    cq:id "inconsistent-stream-as-document" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+        @prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/exi#probe-stream> a owl:Ontology .
+        exi:notADocument a exi:ExiStream , infoset:DocumentInformationItem .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-inconsistent-grammar-as-declaration> a cq:Question ;
+    cq:id "inconsistent-grammar-as-declaration" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+        @prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/exi#probe-grammar> a owl:Ontology .
+        exi:notADeclaration a exi:SchemaInformedElementGrammar , xsdstr:ElementDeclaration .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-inconsistent-run-as-processor> a cq:Question ;
+    cq:id "inconsistent-run-as-processor" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/exi#probe-run> a owl:Ontology .
+        exi:notAProcessor a exi:EncodingRun , exi:ExiProcessor .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-inconsistent-profile-unbounded> a cq:Question ;
+    cq:id "inconsistent-profile-unbounded" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/exi#probe-profile> a owl:Ontology .
+        exi:notUnbounded a exi:ProfileStream , exi:UnboundedBuiltInLearning .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/exi#cq-inconsistent-canonical-compressed> a cq:Question ;
+    cq:id "inconsistent-canonical-compressed" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/exi#probe-canonical> a owl:Ontology .
+        exi:notCompressed a exi:CanonicalExiStream , exi:CompressedExiStream .
+        """ .
