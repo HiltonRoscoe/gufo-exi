@@ -1,0 +1,11 @@
+{
+  "title": "gufo-exi",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl",
+    "canonical": "canonical.ttl",
+    "format": "format.ttl",
+    "grammars": "grammars.ttl",
+    "profile": "profile.ttl"
+  }
+}
