@@ -1,0 +1,38 @@
+machine LearningDisable_flag /* Superposition refinement. phase is retained. inserted records that the xsi:type stand-in was inserted. */
+
+refines LearningDisable
+
+sees ExiLearning
+
+variables
+  phase /* Retained from LearningDisable. */
+  inserted /* The xsi:type stand-in has been inserted. Not a second event class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag inserted∈BOOL
+  @glue phase=disabled⇔inserted=TRUE
+  /* Gluing invariant. The phase holds exactly when the flag is TRUE. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag inserted ≔ FALSE
+  end
+
+  event insert /* The same transition, with the flag. */
+  refines insert
+  any element grammar
+  where
+  @grd_phase phase=pending
+  @grd_element element∈Element
+  @grd_grammar grammar∈Grammar
+  @grd_disabled learningDisabled(element↦grammar)=TRUE
+  @grd_typed alreadyTyped(element↦grammar)=FALSE
+  then
+  @act_phase phase ≔ disabled
+  @act_flag inserted ≔ TRUE
+  end
+
+end

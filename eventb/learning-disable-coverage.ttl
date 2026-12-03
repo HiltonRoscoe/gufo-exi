@@ -1,0 +1,153 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+
+<https://hiltonroscoe.com/ns/gufo/exi#learning-disable-eventb> a owl:Ontology ;
+    rdfs:label "EXI grammar-learning disabling" ;
+    dc:source <https://www.w3.org/TR/2014/REC-exi-20140211/> ;
+    dc:source <https://www.w3.org/TR/2014/REC-exi-profile-20140909/> ;
+    dc:source <https://www.w3.org/TR/2018/REC-exi-c14n-20180607/> ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    rdfs:comment "Profile section 3.1. Disabling grammar learning inserts an xsi:type stand-in."@en .
+
+exi:EventB-learn-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "context" ;
+    ebcov:subject infoset:ElementInformationItem ;
+    ebcov:rodinComponent "ExiLearning.buc" ;
+    ebcov:rodinElement "Element" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: https://hiltonroscoe.com/ns/gufo/infoset#ElementInformationItem; class: Transition; claim: participant. The element whose learning is disabled. infoset:ElementInformationItem stays disjoint from the start-element event."@en .
+
+exi:EventB-learn-grammar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "context" ;
+    ebcov:subject exi:BuiltInGrammar ;
+    ebcov:rodinComponent "ExiLearning.buc" ;
+    ebcov:rodinElement "Grammar" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: https://hiltonroscoe.com/ns/gufo/exi#BuiltInGrammar; class: Transition; claim: participant. The new built-in element grammar. exi:BuiltInGrammar stays disjoint from exi:SchemaInformedGrammar."@en .
+
+exi:EventB-learn-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiLearning.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: none; class: Transition; claim: machine-state phase. pending and disabled are machine state. They are not individuals of exi:GrammarLearningDisabling."@en .
+
+exi:EventB-learn-pending a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiLearning.buc" ;
+    ebcov:rodinElement "pending" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: none; class: Transition; claim: machine-state phase. The xsi:type stand-in has not been inserted."@en .
+
+exi:EventB-learn-disabled a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiLearning.buc" ;
+    ebcov:rodinElement "disabled" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: none; class: Transition; claim: machine-state phase. The xsi:type stand-in has been inserted. The name is a phase constant, not a datatype."@en .
+
+exi:EventB-learn-learningdisabled a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiLearning.buc" ;
+    ebcov:rodinElement "learningDisabled" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: none; class: Transition; claim: machine-state phase. TRUE exactly when grammar learning is disabled for that element and built-in grammar."@en .
+
+exi:EventB-learn-alreadytyped a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiLearning.buc" ;
+    ebcov:rodinElement "alreadyTyped" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: none; class: Transition; claim: machine-state phase. TRUE exactly when an xsi:type attribute is already present. The insertion stays disabled in that case."@en .
+
+exi:EventB-learn-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiLearning.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: none; class: Transition; claim: machine-state phase. The disabling phase is pending or disabled."@en .
+
+exi:EventB-learn-disabled_fn a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiLearning.buc" ;
+    ebcov:rodinElement "disabled_fn" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: none; class: Transition; claim: machine-state phase. learningDisabled is a total function from an element and a grammar to BOOL."@en .
+
+exi:EventB-learn-typed_fn a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiLearning.buc" ;
+    ebcov:rodinElement "typed_fn" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: none; class: Transition; claim: machine-state phase. alreadyTyped is a total function from an element and a grammar to BOOL."@en .
+
+exi:EventB-learn-phase-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LearningDisable.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: none; class: Transition; claim: machine-state phase. Current disabling phase. Not an OWL class."@en .
+
+exi:EventB-learn-typing-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LearningDisable.bum" ;
+    ebcov:rodinElement "typing_phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: none; class: Transition; claim: machine-state phase. phase is an element of Phase. The formula is phase∈Phase."@en .
+
+exi:EventB-learn-insert a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LearningDisable.bum" ;
+    ebcov:rodinElement "insert" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:guard "grammar∈Grammar" ;
+    ebcov:guard "learningDisabled(element↦grammar)=TRUE" ;
+    ebcov:guard "alreadyTyped(element↦grammar)=FALSE" ;
+    ebcov:action "phase ≔ disabled" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: none; class: Transition; claim: phase=pending, learningDisabled(element↦grammar)=TRUE, and alreadyTyped(element↦grammar)=FALSE, after disabled. Profile section 3.1 inserts an xsi:type stand-in when grammar learning is disabled for an element and a new built-in element grammar, and the attribute is not already present. The element stays infoset:ElementInformationItem and the grammar stays exi:BuiltInGrammar."@en .
+
+exi:EventB-learn-flag-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LearningDisable_flag.bum" ;
+    ebcov:rodinElement "inserted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: none; class: Transition; claim: machine-state phase. The xsi:type stand-in has been inserted. Not a second event class."@en .
+
+exi:EventB-learn-typing-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LearningDisable_flag.bum" ;
+    ebcov:rodinElement "typing_flag" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: none; class: Transition; claim: machine-state phase. The flag is a BOOL. The formula is inserted∈BOOL."@en .
+
+exi:EventB-learn-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LearningDisable_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: none; class: Transition; claim: machine-state phase. The gluing invariant is phase=disabled⇔inserted=TRUE. It links the phase to the flag."@en .
+
+exi:EventB-learn-insert-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LearningDisable_flag.bum" ;
+    ebcov:rodinElement "insert" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:guard "grammar∈Grammar" ;
+    ebcov:guard "learningDisabled(element↦grammar)=TRUE" ;
+    ebcov:guard "alreadyTyped(element↦grammar)=FALSE" ;
+    ebcov:action "phase ≔ disabled" ;
+    ebcov:action "inserted ≔ TRUE" ;
+    ebcov:refines "insert" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: none; class: Transition; claim: phase=pending, learningDisabled(element↦grammar)=TRUE, and alreadyTyped(element↦grammar)=FALSE, after disabled. The concrete insert event refines insert and raises inserted. The after-state remains disabled."@en .
+

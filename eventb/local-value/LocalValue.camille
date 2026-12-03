@@ -1,0 +1,29 @@
+machine LocalValue /* Abstract machine for profile section 4. Citing a local-value partition is enabled when the parameter keeps local partitions. When it keeps none, cite is disabled. The out-of-band strategy stays recorded. */
+
+sees ExiLocalValue
+
+variables
+  phase /* Current citation phase. Not an OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event cite /* Cite one local-value partition during an encoding run. Profile section 4. */
+  any value parameters processor
+  where
+  @grd_phase phase=pending
+  @grd_value value∈Value
+  @grd_parameters parameters∈Parameters
+  @grd_processor processor∈Processor
+  @grd_local usesLocal(parameters↦processor)=TRUE
+  then
+  @act_phase phase ≔ cited
+  end
+
+end
