@@ -1,0 +1,38 @@
+machine Precompression_flag /* Superposition refinement. phase is retained. rewritten records that the canonical form was computed as pre-compression. */
+
+refines Precompression
+
+sees ExiPrecompression
+
+variables
+  phase /* Retained from Precompression. */
+  rewritten /* The canonical form has been computed as pre-compression. Not a second event class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag rewritten∈BOOL
+  @glue phase=precompressed⇔rewritten=TRUE
+  /* Gluing invariant. The phase holds exactly when the flag is TRUE. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag rewritten ≔ FALSE
+  end
+
+  event rewrite /* The same transition, with the flag. */
+  refines rewrite
+  any stream options processor
+  where
+  @grd_phase phase=pending
+  @grd_stream stream∈Stream
+  @grd_options options∈Options
+  @grd_processor processor∈Processor
+  @grd_source sourceCompressed(stream↦options)=TRUE
+  then
+  @act_phase phase ≔ precompressed
+  @act_flag rewritten ≔ TRUE
+  end
+
+end

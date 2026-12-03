@@ -1,0 +1,426 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+
+<https://hiltonroscoe.com/ns/gufo/exi#eventb-coverage> a owl:Ontology ;
+    rdfs:label "EXI Event-B coverage" ;
+    dc:source <https://www.w3.org/TR/2014/REC-exi-20140211/> ;
+    dc:source <https://www.w3.org/TR/2014/REC-exi-profile-20140909/> ;
+    dc:source <https://www.w3.org/TR/2018/REC-exi-c14n-20180607/> ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    rdfs:comment "Recorded and left-in-OWL rows for the EXI closure. Machine rows live beside each development."@en .
+
+exi:EventB-owl-format a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiFormatRecommendation; class: Classification; claim: inherence https://hiltonroscoe.com/ns/gufo/markup#Recommendation. Section 1.0 introduces the format recommendation. exi:ExiFormatRecommendation stays a subkind of markup:Recommendation."@en .
+
+exi:EventB-owl-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.0" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiLanguage; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. The three recommendations define one EXI language. exi:ExiLanguage stays a subclass of markup:FormalLanguage."@en .
+
+exi:EventB-rec-1_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 1.1 is the history of the working group and names no behavior this closure can carry. Clause 1.1 has no addressed term and no class whose clause number is 1.1. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-rec-1_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 1.2 adopts the RFC 2119 keywords and the grammar notation. The production that notation describes is the class in section 8.1. Clause 1.2 has no addressed term and no class whose clause number is 1.2. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-rec-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 2 lists design objectives. Those objectives name no single after-state. Clause 2 has no addressed term and no class whose clause number is 2. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-owl-grammar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiGrammar; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/exi#ExiStream. Section 3 introduces grammars. A grammar is not the stream and not the encoding run. exi:BuiltInGrammar stays disjoint from exi:SchemaInformedGrammar."@en .
+
+exi:EventB-owl-events a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiEvent; class: Shape; claim: order https://hiltonroscoe.com/ns/gufo/exi#StartDocumentEvent https://hiltonroscoe.com/ns/gufo/exi#EndDocumentEvent. The event classes of one stream co-exist as parts of the body. That co-existence is a shape, and the shape is not a phase. Each event class stays disjoint from the information item it aligns with."@en .
+
+exi:EventB-owl-stream a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiStream; class: Shape; claim: order https://hiltonroscoe.com/ns/gufo/exi#ExiHeader https://hiltonroscoe.com/ns/gufo/exi#ExiBody. Section 4 defines a stream as a header followed by a body. Those parts co-exist. The shape is not a phase. exi:ExiStream stays disjoint from infoset:InformationSet, infoset:InformationItem, and infoset:DocumentInformationItem."@en .
+
+exi:EventB-owl-cookie a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiCookie; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/exi#hasCookie. Section 5.1 distinguishes the cookie. exi:hasCookie stays functional. The octet order inside the cookie is a shape of co-existing octets, and that shape is not a phase."@en .
+
+exi:EventB-rec-5_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 5.2 is the fixed distinguishing-bit pattern. The header that carries the bits is the class in section 5. Clause 5.2 has no addressed term and no class whose clause number is 5.2. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-owl-version a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiFormatVersion; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/exi#hasFormatVersion. Section 5.3 distinguishes the format version. exi:hasFormatVersion stays functional. The bit layout of the version is not a phase."@en .
+
+exi:EventB-owl-options a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiOptions; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/exi#hasOptions. Section 5.4 distinguishes the options. exi:hasOptions and exi:usesAlignment stay functional. The four alignment classes stay disjoint subclasses of exi:AlignmentSetting, and they are not an enumeration of individuals."@en .
+
+exi:EventB-rec-options-oob a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiOptions; class: Undetermined; claim: unresolved. Section 5.4 allows options to be supplied out of band. Which out-of-band channel is used is implementation-dependent, so the passage has no single after-state."@en .
+
+exi:EventB-rec-6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 6 repeats encoding until the end-document event. That loop is a different sentence from the right-hand-side step recorded on clauses 8.4 and 6. Clause 6 has no addressed term and no class whose clause number is 6. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-rec-6_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 6.1 is the procedure that chooses an event code among productions of one nonterminal. Clause 6.1 has no addressed term and no class whose clause number is 6.1. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-rec-6_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 6.2 lays each event code out as one to three bit fields. Clause 6.2 has no addressed term and no class whose clause number is 6.2. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-owl-fidelity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#FidelityOptions; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/exi#ExiOptions. Section 6.3 distinguishes the fidelity flags. preservesComments and the other fidelity datatype properties stay on exi:FidelityOptions."@en .
+
+exi:EventB-rec-prune a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiGrammar; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/exi#grammars. Section 6.3 requires processors to prune productions that fidelity options omit. The grammar those productions belong to is declared in https://hiltonroscoe.com/ns/gufo/exi#grammars, and the format document does not import that ontology."@en .
+
+exi:EventB-rec-7_1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 7.1 gives bit patterns for the built-in EXI datatypes. Float patterns follow IEEE 754, which this closure does not import. The value remains xsddt:AtomicValue, and datatype lexical assessment is not restated. Clause 7.1 has no addressed term and no class whose clause number is 7.1. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-owl-enum a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#EnumerationRepresentation; class: Classification; claim: subclass http://purl.org/nemo/gufo#AbstractIndividual. Section 7.2 represents an enumerated value by an index. The value remains xsddt:AtomicValue. The bit width of the index is not a phase."@en .
+
+exi:EventB-owl-string-table a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#StringTable; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/exi#hasStringTable. Section 7.3 divides the string table into uri, prefix, local-name, and value partitions. Those four classes stay pairwise disjoint. exi:hasStringTable stays functional. A hit that leaves the table unchanged is not a separate before and after."@en .
+
+exi:EventB-string-table-miss a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/exi#StringTable; class: Transition; claim: miss adds the literal, after the augmented partition. not Event-B text at '∪' in entries ≔ entries ∪ {literal}. Section 7.3 augments the string table with a literal that was not already present. The checker rejects that assignment: not Event-B text at '∪' in entries ≔ entries ∪ {literal}. A boolean seen flag would drop the added literal."@en .
+
+exi:EventB-owl-datatype-map a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#DatatypeRepresentationMap; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/exi#representsDatatype. Section 7.4 introduces the datatype representation map. exi:representsDatatype stays a link to xsddt:Datatype. That datatype class is not redeclared."@en .
+
+exi:EventB-rec-datatype-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#AtomicValue; class: Undetermined; claim: unresolved. Section 7.4 says a processor that meets a typed value in an unsupported user-defined representation must report an error, and that it may warn on an unrecognized header entry. The user-defined representation syntax is outside this edition, and the warning is optional, so this passage does not choose a single after-state beside the options-document error in section 10.2."@en .
+
+exi:EventB-owl-production a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#GrammarProduction; class: Classification; claim: subclass http://purl.org/nemo/gufo#AbstractIndividual. Section 8.1 introduces a grammar production. Two productions of one nonterminal do not share an event code. That constraint is not a phase, and the notation macros are not a transition."@en .
+
+exi:EventB-rec-8_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 8.2 assigns event-code integers to the productions of one nonterminal. Clause 8.2 has no addressed term and no class whose clause number is 8.2. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-rec-8_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 8.3 is the pruning algorithm. The fidelity flags are the properties in section 6.3, and the not-imported prune sentence is exi:EventB-rec-prune. Clause 8.3 has no addressed term and no class whose clause number is 8.3. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-owl-builtin a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#BuiltInGrammar; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/exi#SchemaInformedGrammar. Section 8.4 introduces built-in grammars. exi:BuiltInGrammar stays disjoint from exi:SchemaInformedGrammar. A built-in element grammar is identified by the qname of the global element, and that identity is not a phase."@en .
+
+exi:EventB-create-grammar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.4" ;
+    ebcov:clauseNumber "8.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/exi#BuiltInGrammar; class: Transition; claim: no grammar exists for the element, after the created grammar. not Event-B text at '∪' in grammars ≔ grammars ∪ {created}. Section 8.4 creates a built-in element grammar when none exists for the element, and section 8.5 falls back to that same creation. The checker rejects that assignment: not Event-B text at '∪' in grammars ≔ grammars ∪ {created}. The grammar stays exi:BuiltInGrammar and is not the element."@en .
+
+exi:EventB-add-production a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/exi#GrammarProduction; class: Transition; claim: content is learned, after the added production. not Event-B text at '∪' in productions ≔ productions ∪ {learned}. Section 8.4 adds a production as the content of a built-in element grammar is learned. The checker rejects that assignment: not Event-B text at '∪' in productions ≔ productions ∪ {learned}. A boolean learned flag would drop the production."@en .
+
+exi:EventB-rhs-step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.4" ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiGrammar; class: Transition; claim: a production matched, after its right-hand side. RhsStep.step applies next to a non-maplet. Sections 6 and 8.4 move from the matched production to its right-hand side grammar. The checker rejects a one-argument application of that step: RhsStep.step applies next to a non-maplet."@en .
+
+exi:EventB-owl-schema-grammar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#SchemaInformedGrammar; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xsdstr#ElementDeclaration. Section 8.5 introduces schema-informed grammars. exi:SchemaInformedElementGrammar stays disjoint from xsdstr:ElementDeclaration and from infoset:ElementInformationItem. exi:SchemaInformedTypeGrammar stays disjoint from xsdstr:ComplexTypeDefinition and from xsddt:SimpleTypeDefinition. usesElementDeclaration and usesTypeDefinition stay links. Schema-informed grammars are static, unlike the built-in grammars that learn."@en .
+
+exi:EventB-rec-8_5_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8.5.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 8.5.4 is the four-step derivation of productions from a particle. The particle is an xsdstr class, and no closure document is fixed for this clause. Clause 8.5.4 has no addressed term and no class whose clause number is 8.5.4. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-owl-block a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#Block; class: Classification; claim: subclass http://purl.org/nemo/gufo#AbstractIndividual. Section 9.1 introduces a compression block. The block stays a class of its own."@en .
+
+exi:EventB-block-partition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/exi#Block; class: Transition; claim: values are grouped, after the block. not Event-B text at '∪' in blocks ≔ blocks ∪ {block}. Section 9.1 partitions values into blocks. The checker rejects that assignment: not Event-B text at '∪' in blocks ≔ blocks ∪ {block}."@en .
+
+exi:EventB-owl-channel a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#Channel; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/exi#Block. Section 9.2 introduces a channel. exi:Channel stays disjoint from exi:Block."@en .
+
+exi:EventB-channel-multiplex a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/exi#Channel; class: Transition; claim: events are multiplexed, after the channel. not Event-B text at '∪' in channels ≔ channels ∪ {value}. Section 9.2 multiplexes events into channels. The checker rejects that assignment: not Event-B text at '∪' in channels ≔ channels ∪ {value}."@en .
+
+exi:EventB-rec-9_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "9.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 9.3 stores a compressed stream with DEFLATE from RFC 1951, which this closure does not import. Pre-compression stores the same channels without DEFLATE. The canonical use of pre-compression is the machine on clause c14n-4.1. Clause 9.3 has no addressed term and no class whose clause number is 9.3. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-owl-conforming-stream a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ConformingExiStream; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/exi#ExiStream. Section 10.1 defines a conformant EXI stream. exi:ConformingExiStream stays a subclass of exi:ExiStream."@en .
+
+exi:EventB-rec-extended a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ConformingExiStream; class: Undetermined; claim: unresolved. Section 10.1 places user-defined datatype representations and grammar bindings for schema languages other than XML Schema outside this edition. Those extensions have no single after-state in this closure."@en .
+
+exi:EventB-owl-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiProcessor; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/exi#EncodingRun. Section 10.2 distinguishes the processor from the run. exi:ExiProcessor stays a kind of functional complex and stays disjoint from exi:EncodingRun and exi:CanonicalizationRun. exi:ConformingExiProcessor stays a subkind. exi:performedBy and exi:produces stay links, and exi:produces is not a functional property."@en .
+
+exi:EventB-rec-any-input a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiStream; class: Undetermined; claim: unresolved. Section 10.2 says a conformant encoder is capable of generating a stream for any input it is made to work on. That sentence does not choose one stream, so it is not a produced-stream phase. Infoset structure is not restated."@en .
+
+exi:EventB-rec-message a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Undetermined; claim: unresolved. Section 10.2 asks for a meaningful message with the datatype-map error. The edition does not choose the wording, so the text is not a second phase beside the signalled report."@en .
+
+exi:EventB-owl-alignment-b a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "B" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiStream; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/infoset#DocumentInformationItem. Appendix B aligns each EXI event with an information item. The alignment is markup:alignsWith and is not an import. exi:StartDocumentEvent stays disjoint from infoset:DocumentInformationItem."@en .
+
+exi:EventB-rec-infoset-tables a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "B" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationItem; class: Undetermined; claim: unresolved. Appendix B sends each information item on to the property tables of the infoset. Those tables stay in gufo-infoset, whose Event-B reading at 80424e018064bd94ff35aa3b9848e4ab283a1396 added no machine, and they are not restated here."@en .
+
+exi:EventB-rec-C a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "C" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Appendix C is an XML Schema document for the options header. Copying it would restate element declarations. The options are the class in section 5.4. Clause C has no addressed term and no class whose clause number is C. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-rec-D a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "D" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Appendix D lists the initial string-table entries. Copying them would add a second enumeration beside the partition classes in section 7.3. Clause D has no addressed term and no class whose clause number is D. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-rec-E a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "E" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Appendix E derives a character set from a regular expression. That derivation is a string procedure. Clause E has no addressed term and no class whose clause number is E. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-owl-coding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "F.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ContentCoding; class: Classification; claim: subclass http://purl.org/nemo/gufo#AbstractIndividual. Appendix F.1 names the content-coding token. exi:ContentCoding stays that class. The token spelling is not a phase."@en .
+
+exi:EventB-owl-media a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "F.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiMediaType; class: Classification; claim: subclass http://purl.org/nemo/gufo#AbstractIndividual. Appendix F.2 names the EXI media type. exi:ExiMediaType stays that class. RFC 7303 is not the cited edition and is not imported. RFC 3023 is a citation."@en .
+
+exi:EventB-owl-profile a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiProfileRecommendation; class: Classification; claim: inherence https://hiltonroscoe.com/ns/gufo/markup#Recommendation. Profile section 1 introduces the profile recommendation. exi:ExiProfileRecommendation stays a subkind of markup:Recommendation and is not a second language. The Working Draft of 31 July 2012 is an earlier draft."@en .
+
+exi:EventB-rec-profile-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Profile section 2 outlines grammar capping and local-value capping. The mechanisms are the classes in sections 3 and 4. Clause profile-2 has no addressed term and no class whose clause number is profile-2. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-owl-capping a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#GrammarCapping; class: Classification; claim: subclass http://purl.org/nemo/gufo#AbstractIndividual. Profile section 3 names grammar capping. exi:GrammarCapping stays that mechanism. exi:ProfileStream stays disjoint from exi:UnboundedBuiltInLearning. The schema-informed enablement is the grammar-cap machine."@en .
+
+exi:EventB-later-qname a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: https://hiltonroscoe.com/ns/gufo/infoset#ElementInformationItem; class: Transition; claim: learning is disabled for one QName, after each following element of that QName. not Event-B text at '∪' in later ≔ later ∪ {sameName}. Profile section 3.1 inserts the xsi:type stand-in for every following element of the same QName. The checker rejects that assignment: not Event-B text at '∪' in later ≔ later ∪ {sameName}. The one-element insertion is the learning-disable machine and is a different after-state."@en .
+
+exi:EventB-event-code-length a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: https://hiltonroscoe.com/ns/gufo/exi#GrammarProduction; class: Transition; claim: the second mechanism is in force, after event-code length 2. not Event-B text at '2' in length ≔ 2. Profile section 3.1 represents the xsi:type stand-in by the AT(*) production whose event-code length is 2, and the second mechanism keeps that length when top-level productions are not inserted. The checker rejects that assignment: not Event-B text at '2' in length ≔ 2."@en .
+
+exi:EventB-owl-parameters a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ProfileParameters; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/exi#hasProfileParameters. Profile section 3.2 defines maximumNumberOfBuiltInElementGrammars and maximumNumberOfBuiltInProductions as numbers on exi:ProfileParameters. They stay datatype properties. exi:hasProfileParameters stays functional."@en .
+
+exi:EventB-learning-bound a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarLearningDisabling; carrier: https://hiltonroscoe.com/ns/gufo/exi#ProfileParameters; class: Transition; claim: the learned count meets the maximum, after learning disabled. not Event-B text at '≥' in count≥maximum. Profile section 3.2 disables grammar learning when the number of built-in grammars or productions is equal to or greater than the parameter. The checker rejects that comparison: not Event-B text at '≥' in count≥maximum. The comparison is not weakened into a boolean guard on the insert event."@en .
+
+exi:EventB-rec-parameters-oob a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ProfileParameters; class: Undetermined; claim: unresolved. Profile section 3.2 allows the parameters to be left unspecified and the disabling strategy to be exchanged out of band. That strategy has no single after-state."@en .
+
+exi:EventB-owl-local a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#LocalValueCapping; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/exi#GrammarCapping. Profile section 4 names local-value capping. exi:LocalValueCapping stays disjoint from exi:GrammarCapping. exi:localValuePartitions stays a number on exi:ProfileParameters. The citation transition is the local-value machine."@en .
+
+exi:EventB-rec-local-oob a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#LocalValueCapping; class: Undetermined; claim: unresolved. Profile section 4 allows a processor to choose local-value references by a fine-grained strategy exchanged out of band, and says the parameter should then be left unset. That strategy has no single after-state."@en .
+
+exi:EventB-rec-profile-5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Profile section 5 encodes the three parameters in the header bits of one decimal. That bit layout is not a phase. The parameters are the class in section 3.2. Clause profile-5 has no addressed term and no class whose clause number is profile-5. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-owl-profile-stream a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-6.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ProfileStream; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/exi#ConformingExiStream. Profile section 6.1 defines a profile stream. exi:ProfileStream stays a subclass of exi:ConformingExiStream and stays disjoint from exi:UnboundedBuiltInLearning. exi:hasProfileParameters stays functional."@en .
+
+exi:EventB-owl-profile-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-6.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#ProfileProcessor; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/exi#ConformingExiProcessor. Profile section 6.2 defines a profile processor. Full and partial conformance stay one subkind, exi:ProfileProcessor. A sentence that an encoder accepts any parameter set does not choose one set, so it is not a phase."@en .
+
+exi:EventB-owl-c14n a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#CanonicalExiRecommendation; class: Classification; claim: inherence https://hiltonroscoe.com/ns/gufo/markup#Recommendation. Canonical EXI section 1 introduces the recommendation. exi:CanonicalExiRecommendation stays a subkind of markup:Recommendation. It is not Canonical XML and not a second language."@en .
+
+exi:EventB-rec-signature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xmldsig11#. Canonical EXI section 1 permits canonicalization as an XML Signature method. The signature result is outside this closure. https://hiltonroscoe.com/ns/gufo/xmldsig11# is not imported."@en .
+
+exi:EventB-rec-encryption a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xmlenc11#. Canonical EXI section 1 permits canonicalization as an XML Encryption method. The encryption result is outside this closure. https://hiltonroscoe.com/ns/gufo/xmlenc11# is not imported."@en .
+
+exi:EventB-owl-canonical-stream a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-2" ;
+    ebcov:clauseNumber "c14n-4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#CanonicalExiStream; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/exi#CompressedExiStream. Section 2 defines a canonical EXI stream, and section 4.1 keeps that stream off the compression alignment. exi:CanonicalExiStream stays a subclass of exi:ConformingExiStream and stays disjoint from exi:CompressedExiStream."@en .
+
+exi:EventB-owl-canonical-shape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#CanonicalExiStream; class: Shape; claim: order https://hiltonroscoe.com/ns/gufo/exi#ExiHeader https://hiltonroscoe.com/ns/gufo/exi#ExiBody. Section 2 says a canonical EXI stream is a canonical header followed by a canonical body. Those parts co-exist. The shape is not a phase."@en .
+
+exi:EventB-owl-canonical-run a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/exi#CanonicalExiStream. The canonicalization run stays an event and stays disjoint from exi:ExiProcessor, exi:CanonicalExiStream, and exi:EncodingRun. exi:producesCanonical and exi:canonicalizes stay links. exi:canonicalizes ranges over infoset:InformationSet, which the canonical document reaches through the format document."@en .
+
+exi:EventB-owl-constraint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#CanonicalExiConstraint; class: Classification; claim: inherence https://hiltonroscoe.com/ns/gufo/markup#Constraint. exi:CanonicalExiConstraint stays a subclass of markup:Constraint. The constraint is not the canonicalization run. Markup requirement levels are not restated."@en .
+
+exi:EventB-owl-canonical-options a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/exi#CanonicalExiOptions; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/exi#ExiOptions. Section 2.1 defines omitOptionsDocument and utcTime as options. They stay definitions on exi:CanonicalExiOptions, which stays a subclass of exi:ExiOptions. Neither option is a phase. The effect of utcTime on date values is section 4.5."@en .
+
+exi:EventB-rec-c14n-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 3 states the canonical header bit layout, including when the options document is omitted. Clause c14n-3 has no addressed term and no class whose clause number is c14n-3. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-padding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: https://hiltonroscoe.com/ns/gufo/exi#CanonicalExiStream; class: Transition; claim: padding is used, after the padding bits are zero. not Event-B text at '0' in padding ≔ 0. Canonical EXI section 4.1 requires padding bits in a canonical stream to be zero. The checker rejects that assignment: not Event-B text at '0' in padding ≔ 0. The compression rewrite is a different after-state and stays the precompression machine."@en .
+
+exi:EventB-rec-c14n-4_2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 4.2 selects one production when several match. The grammar of that production is outside the canonical document, which does not import the grammars document, and this clause has no addressed term. Clause c14n-4.2 has no addressed term and no class whose clause number is c14n-4.2. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-rec-c14n-4_3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 4.3 excludes empty character events and merges consecutive character events. Replacing a value would be a transition, and this clause has no closure document, so the merge is not weakened into a boolean. Clause c14n-4.3 has no addressed term and no class whose clause number is c14n-4.3. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-rec-c14n-4_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 4.4 orders namespace and attribute events lexicographically. That order is a shape of co-existing events, and this clause has no closure document. Clause c14n-4.4 has no addressed term and no class whose clause number is c14n-4.4. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-rec-c14n-4_5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 4.5 gives canonical numeric forms. The value remains xsddt:AtomicValue. Datatype lexical assessment is not restated. IEEE 754 and the unsigned and decimal steps have no closure document for this clause. Clause c14n-4.5 has no addressed term and no class whose clause number is c14n-4.5. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-rec-best-practices a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "best-practices" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. EXI Best Practices, Working Draft 19 December 2007, is in the member list. It is an earlier draft and is not a second language. Clause best-practices has no addressed term and no class whose clause number is best-practices. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-rec-impacts a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "impacts" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. EXI Impacts, Working Draft 3 September 2008, is in the member list. It is an earlier draft and is not a second language. Clause impacts has no addressed term and no class whose clause number is impacts. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-rec-cr a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "exi-cr-20091208" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The Candidate Recommendation of 8 December 2009 is an earlier draft of the format. The tracked edition is the Recommendation of 11 February 2014. Clause exi-cr-20091208 has no addressed term and no class whose clause number is exi-cr-20091208. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+
+exi:EventB-rec-wd a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-wd-20120731" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The Working Draft of 31 July 2012 is an earlier draft of the profile. The tracked edition is the Recommendation of 9 September 2014. Clause profile-wd-20120731 has no addressed term and no class whose clause number is profile-wd-20120731. The reasoned documents are https://hiltonroscoe.com/ns/gufo/exi#format, https://hiltonroscoe.com/ns/gufo/exi#grammars, https://hiltonroscoe.com/ns/gufo/exi#profile, and https://hiltonroscoe.com/ns/gufo/exi#canonical."@en .
+

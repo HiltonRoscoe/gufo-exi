@@ -1,0 +1,20 @@
+context ExiPrecompression /* Shallow context for the compression rewrite. Stream, Options, and Processor are the carriers a guard quantifies over. Phase is machine state and is not exi:PreCompressionAlignment or exi:CompressionAlignment. sourceCompressed is a characteristic function. */
+
+sets
+  Stream /* Individuals of exi:ExiStream. The input stream is not exi:CanonicalExiStream identified with exi:CompressedExiStream. */
+  Options /* Individuals of exi:ExiOptions. The option set is not the stream. */
+  Processor /* Individuals of exi:ExiProcessor. The processor is not the canonicalization run. */
+  Phase /* Rewrite phase. Not an OWL class. */
+
+constants
+  pending
+  precompressed
+  sourceCompressed
+
+axioms
+  @phases partition(Phase,{pending},{precompressed})
+  /* The rewrite phase is pending or precompressed. */
+  @source_fn sourceCompressed∈Stream×Options→BOOL
+  /* sourceCompressed is a total function from a stream and an option set to BOOL. */
+
+end

@@ -1,0 +1,38 @@
+machine LocalValue_flag /* Superposition refinement. phase is retained. referenced records that a local value was cited. */
+
+refines LocalValue
+
+sees ExiLocalValue
+
+variables
+  phase /* Retained from LocalValue. */
+  referenced /* A local-value reference has been cited. Not a second event class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag referenced∈BOOL
+  @glue phase=cited⇔referenced=TRUE
+  /* Gluing invariant. The phase holds exactly when the flag is TRUE. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag referenced ≔ FALSE
+  end
+
+  event cite /* The same transition, with the flag. */
+  refines cite
+  any value parameters processor
+  where
+  @grd_phase phase=pending
+  @grd_value value∈Value
+  @grd_parameters parameters∈Parameters
+  @grd_processor processor∈Processor
+  @grd_local usesLocal(parameters↦processor)=TRUE
+  then
+  @act_phase phase ≔ cited
+  @act_flag referenced ≔ TRUE
+  end
+
+end

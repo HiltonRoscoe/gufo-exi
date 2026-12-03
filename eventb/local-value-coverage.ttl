@@ -1,0 +1,147 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+
+<https://hiltonroscoe.com/ns/gufo/exi#local-value-eventb> a owl:Ontology ;
+    rdfs:label "EXI local-value citation" ;
+    dc:source <https://www.w3.org/TR/2014/REC-exi-20140211/> ;
+    dc:source <https://www.w3.org/TR/2014/REC-exi-profile-20140909/> ;
+    dc:source <https://www.w3.org/TR/2018/REC-exi-c14n-20180607/> ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    rdfs:comment "Profile section 4. A local-value reference is enabled while the parameter keeps local partitions."@en .
+
+exi:EventB-local-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-4" ;
+    ebcov:status "context" ;
+    ebcov:subject xsddt:AtomicValue ;
+    ebcov:rodinComponent "ExiLocalValue.buc" ;
+    ebcov:rodinElement "Value" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#AtomicValue; class: Transition; claim: participant. The string value that may be cited. It stays xsddt:AtomicValue. Datatype lexical assessment is not restated."@en .
+
+exi:EventB-local-parameters a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-4" ;
+    ebcov:status "context" ;
+    ebcov:subject exi:ProfileParameters ;
+    ebcov:rodinComponent "ExiLocalValue.buc" ;
+    ebcov:rodinElement "Parameters" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/exi#ProfileParameters; class: Transition; claim: participant. The profile parameter set. exi:localValuePartitions stays a datatype property on this class."@en .
+
+exi:EventB-local-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-4" ;
+    ebcov:status "context" ;
+    ebcov:subject exi:ProfileProcessor ;
+    ebcov:rodinComponent "ExiLocalValue.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/exi#ProfileProcessor; class: Transition; claim: participant. The profile processor that cites the value. It stays a subkind of exi:ConformingExiProcessor."@en .
+
+exi:EventB-local-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiLocalValue.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. pending and cited are machine state. They are not individuals of exi:LocalValueCapping."@en .
+
+exi:EventB-local-pending a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiLocalValue.buc" ;
+    ebcov:rodinElement "pending" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. No local-value reference has been cited."@en .
+
+exi:EventB-local-cited a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiLocalValue.buc" ;
+    ebcov:rodinElement "cited" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. A local-value reference has been cited."@en .
+
+exi:EventB-local-useslocal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiLocalValue.buc" ;
+    ebcov:rodinElement "usesLocal" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. TRUE exactly when the parameter keeps local partitions, so a local reference is permitted."@en .
+
+exi:EventB-local-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiLocalValue.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. The citation phase is pending or cited."@en .
+
+exi:EventB-local-local_fn a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiLocalValue.buc" ;
+    ebcov:rodinElement "local_fn" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. usesLocal is a total function from parameters and a processor to BOOL."@en .
+
+exi:EventB-local-phase-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-4" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LocalValue.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. Current citation phase. Not an OWL class."@en .
+
+exi:EventB-local-typing-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-4" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LocalValue.bum" ;
+    ebcov:rodinElement "typing_phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. phase is an element of Phase. The formula is phase∈Phase."@en .
+
+exi:EventB-local-cite a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-4" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LocalValue.bum" ;
+    ebcov:rodinElement "cite" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "value∈Value" ;
+    ebcov:guard "parameters∈Parameters" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "usesLocal(parameters↦processor)=TRUE" ;
+    ebcov:action "phase ≔ cited" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: phase=pending and usesLocal(parameters↦processor)=TRUE, after cited. Profile section 4 makes a local-value reference an error when the parameter keeps no local partition, so cite is enabled only when usesLocal is TRUE. The cited value stays xsddt:AtomicValue. exi:localValuePartitions stays a number on exi:ProfileParameters."@en .
+
+exi:EventB-local-flag-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocalValue_flag.bum" ;
+    ebcov:rodinElement "referenced" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. A local-value reference has been cited. Not a second event class."@en .
+
+exi:EventB-local-typing-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocalValue_flag.bum" ;
+    ebcov:rodinElement "typing_flag" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. The flag is a BOOL. The formula is referenced∈BOOL."@en .
+
+exi:EventB-local-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocalValue_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. The gluing invariant is phase=cited⇔referenced=TRUE. It links the phase to the flag."@en .
+
+exi:EventB-local-cite-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocalValue_flag.bum" ;
+    ebcov:rodinElement "cite" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "value∈Value" ;
+    ebcov:guard "parameters∈Parameters" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "usesLocal(parameters↦processor)=TRUE" ;
+    ebcov:action "phase ≔ cited" ;
+    ebcov:action "referenced ≔ TRUE" ;
+    ebcov:refines "cite" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: phase=pending and usesLocal(parameters↦processor)=TRUE, after cited. The concrete cite event refines cite and raises referenced. The after-state remains cited, which is not the signalled after-state of the datatype-map development."@en .
+

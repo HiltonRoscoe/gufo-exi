@@ -1,0 +1,22 @@
+context ExiLearning /* Shallow context for grammar-learning disabling. Element and Grammar are the carriers a guard quantifies over. Phase is machine state and is not a gUFO class. learningDisabled and alreadyTyped are characteristic functions. */
+
+sets
+  Element /* Individuals of infoset:ElementInformationItem. The item is not the grammar. */
+  Grammar /* Individuals of exi:BuiltInGrammar. The grammar is not the element. */
+  Phase /* Disabling phase. Not an OWL class. */
+
+constants
+  pending
+  disabled
+  learningDisabled
+  alreadyTyped
+
+axioms
+  @phases partition(Phase,{pending},{disabled})
+  /* The disabling phase is pending or disabled. */
+  @disabled_fn learningDisabled∈Element×Grammar→BOOL
+  /* learningDisabled is a total function from an element and a grammar to BOOL. */
+  @typed_fn alreadyTyped∈Element×Grammar→BOOL
+  /* alreadyTyped is a total function from an element and a grammar to BOOL. */
+
+end

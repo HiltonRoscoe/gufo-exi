@@ -1,0 +1,163 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+
+<https://hiltonroscoe.com/ns/gufo/exi#datatype-map-eventb> a owl:Ontology ;
+    rdfs:label "EXI datatype-map error" ;
+    dc:source <https://www.w3.org/TR/2014/REC-exi-20140211/> ;
+    dc:source <https://www.w3.org/TR/2014/REC-exi-profile-20140909/> ;
+    dc:source <https://www.w3.org/TR/2018/REC-exi-c14n-20180607/> ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    rdfs:comment "EXI section 10.2. A decoder that does not implement the datatype representation map reports an error when the option is present."@en .
+
+exi:EventB-map-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "context" ;
+    ebcov:subject exi:ExiProcessor ;
+    ebcov:rodinComponent "ExiDatatypeMap.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiProcessor; class: Transition; claim: participant. The decoder that may lack the datatype representation map. exi:ExiProcessor stays disjoint from exi:EncodingRun."@en .
+
+exi:EventB-map-options a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "context" ;
+    ebcov:subject exi:ExiOptions ;
+    ebcov:rodinComponent "ExiDatatypeMap.buc" ;
+    ebcov:rodinElement "Options" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiOptions; class: Transition; claim: participant. The options document being processed. exi:hasOptions stays a functional link."@en .
+
+exi:EventB-map-header a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "context" ;
+    ebcov:subject exi:ExiHeader ;
+    ebcov:rodinComponent "ExiDatatypeMap.buc" ;
+    ebcov:rodinElement "Header" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiHeader; class: Transition; claim: participant. The header that carries the options document. exi:hasHeader stays a functional link."@en .
+
+exi:EventB-map-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiDatatypeMap.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. reading and signalled are machine state. They are not a second error class."@en .
+
+exi:EventB-map-reading a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiDatatypeMap.buc" ;
+    ebcov:rodinElement "reading" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. The decoder is reading the header and has not reported the error."@en .
+
+exi:EventB-map-signalled a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiDatatypeMap.buc" ;
+    ebcov:rodinElement "signalled" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. The decoder has reported the error."@en .
+
+exi:EventB-map-implementsmap a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiDatatypeMap.buc" ;
+    ebcov:rodinElement "implementsMap" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. TRUE exactly when the processor implements the datatype representation map."@en .
+
+exi:EventB-map-mappresent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiDatatypeMap.buc" ;
+    ebcov:rodinElement "mapPresent" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. TRUE exactly when the options document in that header contains the datatypeRepresentationMap element."@en .
+
+exi:EventB-map-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiDatatypeMap.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. The report phase is reading or signalled."@en .
+
+exi:EventB-map-map_fn a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiDatatypeMap.buc" ;
+    ebcov:rodinElement "map_fn" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. implementsMap is a total function from a processor and an option set to BOOL."@en .
+
+exi:EventB-map-present_fn a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiDatatypeMap.buc" ;
+    ebcov:rodinElement "present_fn" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. mapPresent is a total function from an option set and a header to BOOL."@en .
+
+exi:EventB-map-phase-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "DatatypeMap.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. Current report phase. Not an OWL class."@en .
+
+exi:EventB-map-typing-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "DatatypeMap.bum" ;
+    ebcov:rodinElement "typing_phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. phase is an element of Phase. The formula is phase∈Phase."@en .
+
+exi:EventB-map-report a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "DatatypeMap.bum" ;
+    ebcov:rodinElement "report" ;
+    ebcov:guard "phase=reading" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "options∈Options" ;
+    ebcov:guard "header∈Header" ;
+    ebcov:guard "implementsMap(processor↦options)=FALSE" ;
+    ebcov:guard "mapPresent(options↦header)=TRUE" ;
+    ebcov:action "phase ≔ signalled" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: phase=reading, implementsMap(processor↦options)=FALSE, and mapPresent(options↦header)=TRUE, after signalled. EXI section 10.2 requires a decoder that does not implement the datatype representation map to report an error when it meets that element in the options document. The after-state is signalled, which is not the cited after-state of the local-value development. The wording of the message is a separate recorded sentence."@en .
+
+exi:EventB-map-flag-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DatatypeMap_flag.bum" ;
+    ebcov:rodinElement "reported" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. The error has been reported. Not a second event class. The message text is not this flag."@en .
+
+exi:EventB-map-typing-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DatatypeMap_flag.bum" ;
+    ebcov:rodinElement "typing_flag" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. The flag is a BOOL. The formula is reported∈BOOL."@en .
+
+exi:EventB-map-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DatatypeMap_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: machine-state phase. The gluing invariant is phase=signalled⇔reported=TRUE. It links the phase to the flag."@en .
+
+exi:EventB-map-report-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DatatypeMap_flag.bum" ;
+    ebcov:rodinElement "report" ;
+    ebcov:guard "phase=reading" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "options∈Options" ;
+    ebcov:guard "header∈Header" ;
+    ebcov:guard "implementsMap(processor↦options)=FALSE" ;
+    ebcov:guard "mapPresent(options↦header)=TRUE" ;
+    ebcov:action "phase ≔ signalled" ;
+    ebcov:action "reported ≔ TRUE" ;
+    ebcov:refines "report" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#EncodingRun; carrier: none; class: Transition; claim: phase=reading, implementsMap(processor↦options)=FALSE, and mapPresent(options↦header)=TRUE, after signalled. The concrete report event refines report and raises reported. The after-state remains signalled."@en .
+

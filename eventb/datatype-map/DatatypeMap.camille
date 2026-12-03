@@ -1,0 +1,30 @@
+machine DatatypeMap /* Abstract machine for EXI section 10.2. A decoder that does not implement the datatype representation map reports an error when that option element is in the header. The message wording stays recorded. */
+
+sees ExiDatatypeMap
+
+variables
+  phase /* Current report phase. Not an OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ reading
+  end
+
+  event report /* Report the datatype-map error. EXI section 10.2. */
+  any processor options header
+  where
+  @grd_phase phase=reading
+  @grd_processor processor∈Processor
+  @grd_options options∈Options
+  @grd_header header∈Header
+  @grd_implements implementsMap(processor↦options)=FALSE
+  @grd_present mapPresent(options↦header)=TRUE
+  then
+  @act_phase phase ≔ signalled
+  end
+
+end

@@ -1,0 +1,147 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+
+<https://hiltonroscoe.com/ns/gufo/exi#precompression-eventb> a owl:Ontology ;
+    rdfs:label "Canonical EXI pre-compression" ;
+    dc:source <https://www.w3.org/TR/2014/REC-exi-20140211/> ;
+    dc:source <https://www.w3.org/TR/2014/REC-exi-profile-20140909/> ;
+    dc:source <https://www.w3.org/TR/2018/REC-exi-c14n-20180607/> ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    rdfs:comment "Canonical EXI section 4.1. Compression is canonicalized as pre-compression."@en .
+
+exi:EventB-pre-stream a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.1" ;
+    ebcov:status "context" ;
+    ebcov:subject exi:ExiStream ;
+    ebcov:rodinComponent "ExiPrecompression.buc" ;
+    ebcov:rodinElement "Stream" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiStream; class: Transition; claim: participant. The EXI stream whose alignment option is read. exi:CanonicalExiStream stays disjoint from exi:CompressedExiStream."@en .
+
+exi:EventB-pre-options a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.1" ;
+    ebcov:status "context" ;
+    ebcov:subject exi:ExiOptions ;
+    ebcov:rodinComponent "ExiPrecompression.buc" ;
+    ebcov:rodinElement "Options" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiOptions; class: Transition; claim: participant. The option set that carries the alignment. exi:usesAlignment stays a functional link."@en .
+
+exi:EventB-pre-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.1" ;
+    ebcov:status "context" ;
+    ebcov:subject exi:ExiProcessor ;
+    ebcov:rodinComponent "ExiPrecompression.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiProcessor; class: Transition; claim: participant. The processor that computes the canonical form. It stays disjoint from exi:CanonicalizationRun."@en .
+
+exi:EventB-pre-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiPrecompression.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: none; class: Transition; claim: machine-state phase. pending and precompressed are machine state. They are not the alignment classes."@en .
+
+exi:EventB-pre-pending a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiPrecompression.buc" ;
+    ebcov:rodinElement "pending" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: none; class: Transition; claim: machine-state phase. The canonical form has not been computed."@en .
+
+exi:EventB-pre-precompressed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiPrecompression.buc" ;
+    ebcov:rodinElement "precompressed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: none; class: Transition; claim: machine-state phase. The canonical form has been computed as pre-compression. This constant is not exi:PreCompressionAlignment."@en .
+
+exi:EventB-pre-sourcecompressed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiPrecompression.buc" ;
+    ebcov:rodinElement "sourceCompressed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: none; class: Transition; claim: machine-state phase. TRUE exactly when the alignment option compression is set on that stream."@en .
+
+exi:EventB-pre-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiPrecompression.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: none; class: Transition; claim: machine-state phase. The rewrite phase is pending or precompressed."@en .
+
+exi:EventB-pre-source_fn a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiPrecompression.buc" ;
+    ebcov:rodinElement "source_fn" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: none; class: Transition; claim: machine-state phase. sourceCompressed is a total function from a stream and an option set to BOOL."@en .
+
+exi:EventB-pre-phase-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Precompression.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: none; class: Transition; claim: machine-state phase. Current rewrite phase. Not an alignment class."@en .
+
+exi:EventB-pre-typing-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Precompression.bum" ;
+    ebcov:rodinElement "typing_phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: none; class: Transition; claim: machine-state phase. phase is an element of Phase. The formula is phase∈Phase."@en .
+
+exi:EventB-pre-rewrite a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Precompression.bum" ;
+    ebcov:rodinElement "rewrite" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "stream∈Stream" ;
+    ebcov:guard "options∈Options" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "sourceCompressed(stream↦options)=TRUE" ;
+    ebcov:action "phase ≔ precompressed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: none; class: Transition; claim: phase=pending and sourceCompressed(stream↦options)=TRUE, after precompressed. Canonical EXI section 4.1 computes the canonical form as pre-compression when the alignment option compression is set. exi:producesCanonical stays the link from the run to exi:CanonicalExiStream. Padding bits are a separate recorded sentence."@en .
+
+exi:EventB-pre-flag-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Precompression_flag.bum" ;
+    ebcov:rodinElement "rewritten" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: none; class: Transition; claim: machine-state phase. The canonical form has been computed as pre-compression. Not a second event class."@en .
+
+exi:EventB-pre-typing-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Precompression_flag.bum" ;
+    ebcov:rodinElement "typing_flag" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: none; class: Transition; claim: machine-state phase. The flag is a BOOL. The formula is rewritten∈BOOL."@en .
+
+exi:EventB-pre-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Precompression_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: none; class: Transition; claim: machine-state phase. The gluing invariant is phase=precompressed⇔rewritten=TRUE. It links the phase to the flag."@en .
+
+exi:EventB-pre-rewrite-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "c14n-4.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Precompression_flag.bum" ;
+    ebcov:rodinElement "rewrite" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "stream∈Stream" ;
+    ebcov:guard "options∈Options" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "sourceCompressed(stream↦options)=TRUE" ;
+    ebcov:action "phase ≔ precompressed" ;
+    ebcov:action "rewritten ≔ TRUE" ;
+    ebcov:refines "rewrite" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#CanonicalizationRun; carrier: none; class: Transition; claim: phase=pending and sourceCompressed(stream↦options)=TRUE, after precompressed. The concrete rewrite event refines rewrite and raises rewritten. The after-state remains precompressed."@en .
+

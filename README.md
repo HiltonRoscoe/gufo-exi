@@ -26,6 +26,14 @@ A profile stream is a conforming EXI stream with grammar capping and local-value
 
 An encoding run is an event. A canonicalization run is an event. An EXI processor is an object, a kind of functional complex. The processor is not the run.
 
+## Event-B
+
+`eventb/` reads the pinned editions as Camille text and a coverage registry. The OWL modules stay as they are.
+
+Five developments each keep one phase and one gluing flag. `grammar-cap` limits grammar learning for a schema-informed stream (profile section 3). `learning-disable` inserts the `xsi:type` stand-in when learning is disabled for one element and a new built-in element grammar (profile section 3.1). `local-value` cites a local-value reference while the profile parameter keeps local partitions (profile section 4). `precompression` computes the canonical form as pre-compression when compression is set (Canonical EXI section 4.1). `datatype-map` reports an error when a decoder that does not implement the datatype representation map meets that option in the header (EXI section 10.2).
+
+`eventb/obligations-coverage.ttl` records the other clauses. The string-table miss, built-in grammar creation, learned productions, later elements of one QName, block and channel grouping, the learning bound, the second mechanism's event-code length, padding bits, and the right-hand-side step stay recorded with the formula the checker rejects. `./mvnw test` checks the coverage rows against the generated Rodin text. `.github/workflows/eventb.yml` runs `autoprove --strict`.
+
 ## Gate
 
 ```powershell
@@ -58,4 +66,5 @@ ontology/clauses.ttl            leaf manifest
 ontology/coverage.ttl           one Coverage- entry per leaf
 cq/                             competency-question catalogs
 docs/clause-map.md
+eventb/                         Camille developments and the coverage registry
 ```

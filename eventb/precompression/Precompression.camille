@@ -1,0 +1,29 @@
+machine Precompression /* Abstract machine for Canonical EXI section 4.1. When compression is set, the canonical form is computed as pre-compression. Padding bits stay recorded. */
+
+sees ExiPrecompression
+
+variables
+  phase /* Current rewrite phase. Not an alignment class. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event rewrite /* Compute the canonical form as pre-compression. Canonical EXI section 4.1. */
+  any stream options processor
+  where
+  @grd_phase phase=pending
+  @grd_stream stream∈Stream
+  @grd_options options∈Options
+  @grd_processor processor∈Processor
+  @grd_source sourceCompressed(stream↦options)=TRUE
+  then
+  @act_phase phase ≔ precompressed
+  end
+
+end

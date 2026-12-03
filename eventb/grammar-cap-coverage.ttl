@@ -1,0 +1,137 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix exi: <https://hiltonroscoe.com/ns/gufo/exi#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+
+<https://hiltonroscoe.com/ns/gufo/exi#grammar-cap-eventb> a owl:Ontology ;
+    rdfs:label "EXI grammar capping" ;
+    dc:source <https://www.w3.org/TR/2014/REC-exi-20140211/> ;
+    dc:source <https://www.w3.org/TR/2014/REC-exi-profile-20140909/> ;
+    dc:source <https://www.w3.org/TR/2018/REC-exi-c14n-20180607/> ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    rdfs:comment "Profile section 3. Grammar capping is enabled for a schema-informed stream."@en .
+
+exi:EventB-cap-stream a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3" ;
+    ebcov:status "context" ;
+    ebcov:subject exi:ExiStream ;
+    ebcov:rodinComponent "ExiGrammarCap.buc" ;
+    ebcov:rodinElement "Stream" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarCapping; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiStream; class: Transition; claim: participant. The stream a profile may cap. exi:ExiStream stays disjoint from the processor and from the encoding run."@en .
+
+exi:EventB-cap-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3" ;
+    ebcov:status "context" ;
+    ebcov:subject exi:ExiProcessor ;
+    ebcov:rodinComponent "ExiGrammarCap.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarCapping; carrier: https://hiltonroscoe.com/ns/gufo/exi#ExiProcessor; class: Transition; claim: participant. The processor that applies grammar capping. exi:ExiProcessor stays the object, and the run stays the event."@en .
+
+exi:EventB-cap-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiGrammarCap.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarCapping; carrier: none; class: Transition; claim: machine-state phase. pending and limited are machine state. They are not alignment individuals and not copies of exi:GrammarCapping."@en .
+
+exi:EventB-cap-pending a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiGrammarCap.buc" ;
+    ebcov:rodinElement "pending" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarCapping; carrier: none; class: Transition; claim: machine-state phase. Capping has not been applied."@en .
+
+exi:EventB-cap-limited a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiGrammarCap.buc" ;
+    ebcov:rodinElement "limited" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarCapping; carrier: none; class: Transition; claim: machine-state phase. Capping has been applied for a schema-informed stream."@en .
+
+exi:EventB-cap-schemainformed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiGrammarCap.buc" ;
+    ebcov:rodinElement "schemaInformed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarCapping; carrier: none; class: Transition; claim: machine-state phase. TRUE exactly when the stream is schema-informed. A schema-less stream leaves the event disabled."@en .
+
+exi:EventB-cap-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiGrammarCap.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarCapping; carrier: none; class: Transition; claim: machine-state phase. The capping phase is pending or limited."@en .
+
+exi:EventB-cap-schema a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExiGrammarCap.buc" ;
+    ebcov:rodinElement "schema" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarCapping; carrier: none; class: Transition; claim: machine-state phase. schemaInformed is a total function from a stream and a processor to BOOL."@en .
+
+exi:EventB-cap-phase-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "GrammarCap.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarCapping; carrier: none; class: Transition; claim: machine-state phase. Current capping phase. Not an OWL class."@en .
+
+exi:EventB-cap-typing-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "GrammarCap.bum" ;
+    ebcov:rodinElement "typing_phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarCapping; carrier: none; class: Transition; claim: machine-state phase. phase is an element of Phase. The formula is phase∈Phase."@en .
+
+exi:EventB-cap-limit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "GrammarCap.bum" ;
+    ebcov:rodinElement "limit" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "stream∈Stream" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "schemaInformed(stream↦processor)=TRUE" ;
+    ebcov:action "phase ≔ limited" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarCapping; carrier: none; class: Transition; claim: phase=pending and schemaInformed(stream↦processor)=TRUE, after limited. Profile section 3 enables grammar capping only for a schema-informed stream. A schema-less stream leaves limit disabled. The numeric bound in section 3.2 is a separate recorded sentence."@en .
+
+exi:EventB-cap-flag-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "GrammarCap_flag.bum" ;
+    ebcov:rodinElement "applied" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarCapping; carrier: none; class: Transition; claim: machine-state phase. Capping has been applied. Not a second event class."@en .
+
+exi:EventB-cap-typing-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "GrammarCap_flag.bum" ;
+    ebcov:rodinElement "typing_flag" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarCapping; carrier: none; class: Transition; claim: machine-state phase. The flag is a BOOL. The formula is applied∈BOOL."@en .
+
+exi:EventB-cap-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "GrammarCap_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarCapping; carrier: none; class: Transition; claim: machine-state phase. The gluing invariant is phase=limited⇔applied=TRUE. It links the phase to the flag."@en .
+
+exi:EventB-cap-limit-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "profile-3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "GrammarCap_flag.bum" ;
+    ebcov:rodinElement "limit" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "stream∈Stream" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "schemaInformed(stream↦processor)=TRUE" ;
+    ebcov:action "phase ≔ limited" ;
+    ebcov:action "applied ≔ TRUE" ;
+    ebcov:refines "limit" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/exi#GrammarCapping; carrier: none; class: Transition; claim: phase=pending and schemaInformed(stream↦processor)=TRUE, after limited. The concrete limit event refines limit and raises applied. The after-state remains limited."@en .
+
