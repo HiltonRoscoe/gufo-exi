@@ -1,0 +1,19 @@
+context ExiGrammarCap /* Shallow context for grammar capping. Stream and Processor are the carriers a guard quantifies over. Phase is machine state and is not a gUFO class. schemaInformed is a characteristic function and is not a second mechanism class. */
+
+sets
+  Stream /* Individuals of exi:ExiStream. The stream is not the processor. */
+  Processor /* Individuals of exi:ExiProcessor. The processor is not the run. */
+  Phase /* Capping phase. Not an OWL class. */
+
+constants
+  pending
+  limited
+  schemaInformed
+
+axioms
+  @phases partition(Phase,{pending},{limited})
+  /* The capping phase is pending or limited. */
+  @schema schemaInformed∈Stream×Processor→BOOL
+  /* schemaInformed is a total function from a stream and a processor to BOOL. */
+
+end

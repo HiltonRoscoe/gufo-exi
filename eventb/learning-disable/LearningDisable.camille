@@ -1,0 +1,29 @@
+machine LearningDisable /* Abstract machine for profile section 3.1. When grammar learning is disabled for one element and a new built-in grammar, and no xsi:type is present, the stand-in is inserted. The following-QName set and the event-code length stay recorded. */
+
+sees ExiLearning
+
+variables
+  phase /* Current disabling phase. Not an OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event insert /* Insert the xsi:type stand-in for one element. Profile section 3.1. */
+  any element grammar
+  where
+  @grd_phase phase=pending
+  @grd_element element∈Element
+  @grd_grammar grammar∈Grammar
+  @grd_disabled learningDisabled(element↦grammar)=TRUE
+  @grd_typed alreadyTyped(element↦grammar)=FALSE
+  then
+  @act_phase phase ≔ disabled
+  end
+
+end

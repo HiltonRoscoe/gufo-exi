@@ -1,0 +1,28 @@
+machine GrammarCap /* Abstract machine for profile section 3. Grammar capping is enabled for a schema-informed stream. The numeric bound in section 3.2 stays recorded. */
+
+sees ExiGrammarCap
+
+variables
+  phase /* Current capping phase. Not an OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event limit /* Apply grammar capping for one schema-informed stream. Profile section 3. */
+  any stream processor
+  where
+  @grd_phase phase=pending
+  @grd_stream stream∈Stream
+  @grd_processor processor∈Processor
+  @grd_schema schemaInformed(stream↦processor)=TRUE
+  then
+  @act_phase phase ≔ limited
+  end
+
+end

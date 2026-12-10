@@ -1,0 +1,37 @@
+machine GrammarCap_flag /* Superposition refinement. phase is retained. applied records that capping was applied. The gluing invariant is phase = limited exactly when applied is TRUE. */
+
+refines GrammarCap
+
+sees ExiGrammarCap
+
+variables
+  phase /* Retained from GrammarCap. */
+  applied /* Capping has been applied. Not a second event class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag applied∈BOOL
+  @glue phase=limited⇔applied=TRUE
+  /* Gluing invariant. The phase holds exactly when the flag is TRUE. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag applied ≔ FALSE
+  end
+
+  event limit /* The same transition, with the flag. */
+  refines limit
+  any stream processor
+  where
+  @grd_phase phase=pending
+  @grd_stream stream∈Stream
+  @grd_processor processor∈Processor
+  @grd_schema schemaInformed(stream↦processor)=TRUE
+  then
+  @act_phase phase ≔ limited
+  @act_flag applied ≔ TRUE
+  end
+
+end

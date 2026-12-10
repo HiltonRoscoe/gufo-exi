@@ -1,0 +1,20 @@
+context ExiLocalValue /* Shallow context for a local-value citation. Value, Parameters, and Processor are the carriers a guard quantifies over. Phase is machine state. usesLocal is a characteristic function. exi:localValuePartitions stays a number on exi:ProfileParameters. */
+
+sets
+  Value /* Individuals of xsddt:AtomicValue. The value is not redeclared. */
+  Parameters /* Individuals of exi:ProfileParameters. The parameter set is not the processor. */
+  Processor /* Individuals of exi:ProfileProcessor. The processor is not the run. */
+  Phase /* Citation phase. Not an OWL class. */
+
+constants
+  pending
+  cited
+  usesLocal
+
+axioms
+  @phases partition(Phase,{pending},{cited})
+  /* The citation phase is pending or cited. */
+  @local_fn usesLocal∈Parameters×Processor→BOOL
+  /* usesLocal is a total function from parameters and a processor to BOOL. */
+
+end

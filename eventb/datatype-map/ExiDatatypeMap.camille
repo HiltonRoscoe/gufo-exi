@@ -1,0 +1,23 @@
+context ExiDatatypeMap /* Shallow context for the datatype-map error. Processor, Options, and Header are the carriers a guard quantifies over. Phase is machine state. implementsMap and mapPresent are characteristic functions. The map class in the grammars module is not a carrier of this format-document sentence. */
+
+sets
+  Processor /* Individuals of exi:ExiProcessor. The processor is not the encoding run. */
+  Options /* Individuals of exi:ExiOptions. The option set is not the processor. */
+  Header /* Individuals of exi:ExiHeader. The header is not the stream. */
+  Phase /* Report phase. Not an OWL class. */
+
+constants
+  reading
+  signalled
+  implementsMap
+  mapPresent
+
+axioms
+  @phases partition(Phase,{reading},{signalled})
+  /* The report phase is reading or signalled. */
+  @map_fn implementsMap∈Processor×Options→BOOL
+  /* implementsMap is a total function from a processor and an option set to BOOL. */
+  @present_fn mapPresent∈Options×Header→BOOL
+  /* mapPresent is a total function from an option set and a header to BOOL. */
+
+end

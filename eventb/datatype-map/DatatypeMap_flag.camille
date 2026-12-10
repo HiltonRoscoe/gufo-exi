@@ -1,0 +1,39 @@
+machine DatatypeMap_flag /* Superposition refinement. phase is retained. reported records that the error was reported. */
+
+refines DatatypeMap
+
+sees ExiDatatypeMap
+
+variables
+  phase /* Retained from DatatypeMap. */
+  reported /* The error has been reported. Not a second event class. The message text is not this flag. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag reported∈BOOL
+  @glue phase=signalled⇔reported=TRUE
+  /* Gluing invariant. The phase holds exactly when the flag is TRUE. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ reading
+  @init_flag reported ≔ FALSE
+  end
+
+  event report /* The same transition, with the flag. */
+  refines report
+  any processor options header
+  where
+  @grd_phase phase=reading
+  @grd_processor processor∈Processor
+  @grd_options options∈Options
+  @grd_header header∈Header
+  @grd_implements implementsMap(processor↦options)=FALSE
+  @grd_present mapPresent(options↦header)=TRUE
+  then
+  @act_phase phase ≔ signalled
+  @act_flag reported ≔ TRUE
+  end
+
+end
